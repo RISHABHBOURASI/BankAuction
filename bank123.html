@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BankeAuctions – Trusted Bank Auction Portal</title>
+  <meta name="description" content="BankeAuctions is India's most trusted portal for bank auction properties. Search verified listings, bid with confidence, and buy below market value."/>
+  <meta name="keywords" content="bank auctions India, e-auction, NPA auctions, foreclosed property, DRT auction, SARFAESI" />
+  <meta name="theme-color" content="#0a63ff" />
+  <link rel="icon" href="favicon.png" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BankeAuctions – Trusted Bank Auction Portal" />
+  <meta property="og:description" content="Search verified bank auction properties across India. Transparent process, fair pricing, and mobile access." />
+  <meta property="og:image" content="home1.png" />
+  <meta property="og:url" content="https://example.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0e14;          /* overall dark */
+      --muted: #a7b0c0;
+      --text: #f4f6fb;
+      --brand: #0a63ff;       /* primary blue */
+      --brand-2: #00d1ff;     /* accent cyan */
+      --card: #111625;
+      --border: #1b2234;
+      --yellow: #ffd257;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);}    
+    a{color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1200px,92%);margin:auto}
+    .btn{appearance:none;border:none;outline:none;cursor:pointer;border-radius:12px;padding:12px 18px;font-weight:600;transition:.25s ease;display:inline-flex;align-items:center;gap:10px}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;box-shadow:var(--shadow)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+    .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:6px 12px;color:var(--muted);font-weight:600}
+
+    /* Header / Nav */
+    header{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.8);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+    .brand img{height:40px;width:40px;border-radius:8px}
+    .nav-links{display:flex;gap:26px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;font-weight:600}
+    .nav-links a:hover,.nav-links a:focus{color:var(--yellow)}
+    .nav-cta{display:flex;gap:10px;align-items:center}
+    .hamburger{display:none;background:transparent;border:none;font-size:28px;color:var(--text)}
+
+    /* Mobile menu */
+    @media (max-width: 900px){
+      .nav-links{display:none}
+      .hamburger{display:block}
+      #mobileMenu{display:none;position:absolute;top:62px;left:0;right:0;background:var(--card);border-bottom:1px solid var(--border)}
+      #mobileMenu a{display:block;padding:14px 20px;border-top:1px solid var(--border);color:var(--muted);text-decoration:none;font-weight:600}
+      #mobileMenu a:hover{background:#0f1524;color:var(--yellow)}
+    }
+
+    /* Hero Carousel */
+    .hero{position:relative}
+    .carousel{position:relative;overflow:hidden;height:70vh;min-height:520px;border-radius:18px;border:1px solid var(--border)}
+    .carousel-track{display:flex;height:100%;transition:transform .6s ease-in-out}
+    .carousel-slide{min-width:100%;height:100%;position:relative}
+    .carousel-slide img{width:100%;height:100%;object-fit:cover;filter:saturate(105%)}
+    .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 40%,rgba(0,0,0,.65));}
+    .hero-content{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 18px}
+    .hero h1{font-size:clamp(28px,4.4vw,56px);margin:0 0 10px 0}
+    .hero p{max-width:840px;margin:0 auto 22px;color:#e6ebf7}
+    .carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);border:1px solid var(--border);color:white;padding:10px 12px;border-radius:12px;cursor:pointer;z-index:3}
+    .carousel-btn:hover{background:rgba(0,0,0,.65)}
+    .carousel-btn.left{left:12px}
+    .carousel-btn.right{right:12px}
+    .dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
+    .dot{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);cursor:pointer}
+    .dot.active{background:white}
+
+    /* Search Bar */
+    .search-card{margin-top:-38px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+    .search-grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px}
+    .input, select{width:100%;background:#0f1524;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:12px 12px;font:inherit}
+    .input:focus, select:focus{outline:2px solid var(--brand)}
+    @media(max-width:900px){.search-grid{grid-template-columns:1fr}.btn-search{width:100%}}
+
+    /* Features */
+    section{padding:70px 0}
+    .section-title{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+    .section-title h2{font-size:clamp(24px,3.2vw,38px);margin:0}
+    .features{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+    .feature{background:#0f1524;border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center}
+    .feature i{font-size:28px;margin-bottom:10px;color:var(--yellow)}
+    .feature h3{margin:8px 0 6px}
+    .feature p{color:var(--muted);font-size:14px}
+    @media(max-width:1000px){.features{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:640px){.features{grid-template-columns:repeat(2,1fr)}}
+
+    /* Two Column (About) */
+    .two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+    .two-col p{color:var(--muted);line-height:1.7}
+    .two-col .bullets{display:grid;gap:10px;margin:14px 0}
+    .two-col .bullets li{list-style:none;background:#0f1524;border:1px solid var(--border);padding:10px 12px;border-radius:10px}
+    @media(max-width:900px){.two-col{grid-template-columns:1fr}}
+
+    /* Stats */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .stat{background:linear-gradient(180deg,#0f1524,#0b0f1f);border:1px solid var(--border);padding:20px;border-radius:16px;text-align:center}
+    .stat h3{margin:8px 0 0}
+    .stat .num{font-size:34px;font-weight:800;color:var(--yellow)}
+    @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+    /* Cards Grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .card img{height:180px;width:100%;object-fit:cover}
+    .card .p{padding:16px}
+    .tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:4px 10px;color:var(--muted);font-size:12px}
+    .card .meta{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:14px}
+    .card .meta i{opacity:.8}
+    .card .actions{margin-top:auto;display:flex;gap:10px;padding:16px}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .quote{background:linear-gradient(180deg,#0f1524,#0b0f1f);border:1px solid var(--border);border-radius:16px;padding:18px;position:relative}
+    .quote:before{content:'\201C';position:absolute;left:12px;top:-8px;color:var(--yellow);font-size:42px;opacity:.35}
+    .quote .who{display:flex;align-items:center;gap:10px;margin-top:12px}
+    .quote img{width:38px;height:38px;border-radius:999px}
+    @media(max-width:1000px){.testimonials{grid-template-columns:1fr}}
+
+    /* FAQ */
+    .faq{display:grid;gap:12px}
+    .accordion{background:#0f1524;border:1px solid var(--border);border-radius:12px}
+    .accordion button{all:unset;display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+    .accordion .content{max-height:0;overflow:hidden;transition:max-height .35s ease}
+    .accordion.open .content{max-height:220px;border-top:1px solid var(--border)}
+
+    /* Contact */
+    form label{display:block;margin:10px 0 6px}
+    form input, form textarea{width:100%;background:#0f1524;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:12px 12px;font:inherit}
+    form textarea{min-height:120px}
+
+    /* Footer */
+    footer{background:#0f1524;border-top:1px solid var(--border)}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding:40px 0}
+    .footer-grid a{text-decoration:none;color:var(--muted)}
+    .footer-grid a:hover{color:var(--yellow)}
+    .subtle{color:var(--muted);font-size:14px}
+    @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+    /* Utilities */
+    .section-muted{background:#0b0f1f;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .center{text-align:center}
+    .mt-20{margin-top:20px}
+    .mt-30{margin-top:30px}
+    .mt-40{margin-top:40px}
+    .space-y-12 > * + *{margin-top:12px}
+    .hidden{display:none}
+
+    /* Fade-in animation */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "BankeAuctions",
+    "url": "https://example.com/",
+    "logo": "home1.png",
+    "sameAs": ["https://www.facebook.com/", "https://www.linkedin.com/"]
+  }
+  </script>
+
+  <!-- Header / Navbar -->
+  <header role="banner">
+    <div class="container nav" aria-label="Main navigation">
+      <a href="#home" class="brand" aria-label="BankeAuctions home">
+        <img src="home 22.jpg" alt="BankeAuctions logo" />
+        <span>BankeAuctions</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#listings">Listings</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn btn-ghost" id="toggleTheme" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+        <a href="#" class="btn btn-ghost">Login</a>
+        <a href="#" class="btn btn-primary">Sign Up</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div id="mobileMenu" aria-hidden="true">
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#listings">Listings</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero + Carousel -->
+    <section class="hero container mt-20 reveal" aria-label="Featured">
+      <div class="pill"><i class="fa-solid fa-shield-halved"></i> Bank Verified Titles • Transparent Auctions</div>
+
+      <div class="carousel mt-20" aria-roledescription="carousel">
+        <button class="carousel-btn left" aria-label="Previous slide" id="prev"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="carousel-track" id="track">
+          <div class="carousel-slide"><img src="home1.png" alt="Auction platform dashboard"/></div>
+          <div class="carousel-slide"><img src="home2.png" alt="Property bidding interface"/></div>
+          <div class="carousel-slide"><img src="home3.png" alt="Mobile app preview"/></div>
+          <div class="carousel-slide"><img src="home5.png" alt="Successful bidders"/></div>
+        </div>
+        <button class="carousel-btn right" aria-label="Next slide" id="next"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1>Own Verified Properties Below Market Price</h1>
+          <p>From search to sale, experience a seamless, transparent, and efficient way to buy bank auction properties across India.</p>
+          <div class="center">
+            <a class="btn btn-primary" href="#listings"><i class="fa-solid fa-magnifying-glass"></i> Explore Listings</a>
+            <a class="btn btn-ghost" href="#about">How it works</a>
+          </div>
+        </div>
+        <div class="dots" id="dots" aria-label="Slide indicators"></div>
+      </div>
+
+      <!-- Search bar -->
+      <div class="search-card container mt-20" role="search">
+        <form class="search-grid" id="searchForm" onsubmit="event.preventDefault();alert('Search submitted! (demo)')">
+          <input class="input" type="text" placeholder="City / State / PIN" aria-label="Location" />
+          <select aria-label="Property Type">
+            <option value="">Property Type</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+            <option>Industrial</option>
+            <option>Land/Plot</option>
+          </select>
+          <select aria-label="Budget">
+            <option value="">Budget</option>
+            <option>Below ₹25L</option>
+            <option>₹25L – ₹50L</option>
+            <option>₹50L – ₹1Cr</option>
+            <option>Above ₹1Cr</option>
+          </select>
+          <button class="btn btn-primary btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Features / Benefits -->
+    <section id="features" class="section-muted reveal">
+      <div class="container">
+        <div class="section-title center">
+          <h2>Why Choose BankeAuctions</h2>
+          <p class="subtle">Simplified auction management • End‑to‑end transparency • Bank verified titles</p>
+        </div>
+        <div class="features">
+          <div class="feature"><i class="fas fa-gavel"></i><h3>Simplified Auctions</h3><p>Manage bids, documents, and timelines in one place.</p></div>
+          <div class="feature"><i class="fas fa-eye"></i><h3>Transparent Process</h3><p>Clear steps and real‑time status updates for every auction.</p></div>
+          <div class="feature"><i class="fas fa-desktop"></i><h3>User‑Friendly</h3><p>Clean interface across web and mobile devices.</p></div>
+          <div class="feature"><i class="fas fa-bolt"></i><h3>Fast & Efficient</h3><p>Smart filters, reminders, and quick document uploads.</p></div>
+          <div class="feature"><i class="fas fa-users"></i><h3>Wide Reach</h3><p>Access listings from leading public and private banks.</p></div>
+          <div class="feature"><i class="fas fa-mobile-alt"></i><h3>Mobile App</h3><p>Bid on the go with secure notifications.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Value Delivered -->
+    <section id="about" class="reveal">
+      <div class="container two-col">
+        <div>
+          <div class="pill"><i class="fa-solid fa-circle-check"></i> Most Trusted in India</div>
+          <h2 class="mt-20">About BankeAuctions</h2>
+          <p>BankeAuctions.com is India’s most trusted portal for auction of bank‑foreclosed properties, including movable and immovable assets. Leading public and private sector banks list their NPAs with us. Buyers get a fair chance to acquire properties at prices below market value.</p>
+          <h3 class="mt-20">Value Delivered</h3>
+          <ul class="bullets">
+            <li>One convenient solution from <em>search</em> to <em>sale</em>.</li>
+            <li>Navigate with ease: simple property search & auctions.</li>
+            <li>Maximize value via smart auctions & fair pricing.</li>
+            <li>Transparent and seamless processes, bank‑verified titles.</li>
+          </ul>
+          <a class="btn btn-primary" href="#listings">Start Exploring</a>
+        </div>
+        <div>
+          <img src="home9.png" alt="People browsing auction listings" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section-muted reveal" aria-label="Platform statistics">
+      <div class="container stats">
+        <div class="stat"><div class="num" id="stat1">0</div><h3>Active Listings</h3></div>
+        <div class="stat"><div class="num" id="stat2">0</div><h3>Banks Onboarded</h3></div>
+        <div class="stat"><div class="num" id="stat3">0</div><h3>Registered Bidders</h3></div>
+        <div class="stat"><div class="num" id="stat4">0</div><h3>Cities Covered</h3></div>
+      </div>
+    </section>
+
+    <!-- Sample Listings / Cards -->
+    <section id="listings" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <h2>Featured Listings</h2>
+          <p class="subtle">Demo cards – replace with live data/API later.</p>
+        </div>
+        <div class="grid">
+          <article class="card" aria-label="2BHK Flat, Pune">
+            <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1600&auto=format&fit=crop" alt="2BHK flat exterior" />
+            <div class="p">
+              <span class="tag">Residential</span>
+              <h3>2BHK Flat, Pune</h3>
+              <p class="subtle">Reserve Price: ₹48,00,000 • Auction: 28 Aug 2025</p>
+              <div class="meta mt-20"><i class="fa-solid fa-location-dot"></i> Pune, Maharashtra</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-ghost"><i class="fa-regular fa-bookmark"></i> Save</button>
+              <button class="btn btn-primary"><i class="fa-solid fa-gavel"></i> Bid Now</button>
+            </div>
+          </article>
+
+          <article class="card" aria-label="Commercial Shop, Ahmedabad">
+            <img src="https://images.unsplash.com/photo-1464146072230-91cabc968266?q=80&w=1600&auto=format&fit=crop" alt="Commercial shop" />
+            <div class="p">
+              <span class="tag">Commercial</span>
+              <h3>Commercial Shop, Ahmedabad</h3>
+              <p class="subtle">Reserve Price: ₹62,00,000 • Auction: 02 Sep 2025</p>
+              <div class="meta mt-20"><i class="fa-solid fa-location-dot"></i> Ahmedabad, Gujarat</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-ghost"><i class="fa-regular fa-bookmark"></i> Save</button>
+              <button class="btn btn-primary"><i class="fa-solid fa-gavel"></i> Bid Now</button>
+            </div>
+          </article>
+
+          <article class="card" aria-label="Residential Plot, Lucknow">
+            <img src="https://images.unsplash.com/photo-1487956382158-bb926046304a?q=80&w=1600&auto=format&fit=crop" alt="Residential plot" />
+            <div class="p">
+              <span class="tag">Plot / Land</span>
+              <h3>Residential Plot, Lucknow</h3>
+              <p class="subtle">Reserve Price: ₹28,00,000 • Auction: 12 Sep 2025</p>
+              <div class="meta mt-20"><i class="fa-solid fa-location-dot"></i> Lucknow, Uttar Pradesh</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-ghost"><i class="fa-regular fa-bookmark"></i> Save</button>
+              <button class="btn btn-primary"><i class="fa-solid fa-gavel"></i> Bid Now</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section-muted reveal">
+      <div class="container">
+        <div class="section-title center">
+          <h2>Simple, Transparent Pricing</h2>
+          <p class="subtle">Choose a plan that fits your journey.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="p">
+              <span class="tag">Free</span>
+              <h3 class="mt-20">Starter</h3>
+              <p class="subtle">Basic search, alerts for 3 cities.</p>
+              <h2 class="mt-20">₹0</h2>
+            </div>
+            <div class="actions"><button class="btn btn-primary">Get Started</button></div>
+          </div>
+
+          <div class="card">
+            <div class="p">
+              <span class="tag" style="border-color:transparent;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white">Popular</span>
+              <h3 class="mt-20">Pro Bidder</h3>
+              <p class="subtle">Unlimited alerts, priority support, bidder manuals.</p>
+              <h2 class="mt-20">₹499/mo</h2>
+            </div>
+            <div class="actions"><button class="btn btn-primary">Upgrade</button></div>
+          </div>
+
+          <div class="card">
+            <div class="p">
+              <span class="tag">Teams</span>
+              <h3 class="mt-20">Enterprise</h3>
+              <p class="subtle">Custom onboarding, API access, dedicated manager.</p>
+              <h2 class="mt-20">Let’s Talk</h2>
+            </div>
+            <div class="actions"><button class="btn btn-primary">Contact Sales</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <h2>What Buyers Say</h2>
+          <p class="subtle">Real experiences from successful bidders.</p>
+        </div>
+        <div class="testimonials">
+          <div class="quote">
+            <p>“Super smooth bidding experience. The alerts saved me time and helped me win my first property.”</p>
+            <div class="who"><img src="https://i.pravatar.cc/150?img=11" alt="Buyer photo"><div><strong>Prateek S.</strong><div class="subtle">Pune</div></div></div>
+          </div>
+          <div class="quote">
+            <p>“Very transparent and easy to understand process. Support team guided me end‑to‑end.”</p>
+            <div class="who"><img src="https://i.pravatar.cc/150?img=32" alt="Buyer photo"><div><strong>Aishwarya K.</strong><div class="subtle">Ahmedabad</div></div></div>
+          </div>
+          <div class="quote">
+            <p>“Good inventory and fair pricing. Payments and documentation were quick.”</p>
+            <div class="who"><img src="https://i.pravatar.cc/150?img=5" alt="Buyer photo"><div><strong>Rahul T.</strong><div class="subtle">Lucknow</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-muted reveal">
+      <div class="container">
+        <div class="section-title center">
+          <h2>Frequently Asked Questions</h2>
+          <p class="subtle">Everything you need to know about participating in auctions.</p>
+        </div>
+        <div class="faq">
+          <div class="accordion">
+            <button aria-expanded="false"><span>How do I register for an auction?</span><i class="fa-solid fa-plus"></i></button>
+            <div class="content"><div class="p">Create an account, complete KYC, and add bidder details. Choose a property and submit your EMD to participate.</div></div>
+          </div>
+          <div class="accordion">
+            <button aria-expanded="false"><span>What documents are required?</span><i class="fa-solid fa-plus"></i></button>
+            <div class="content"><div class="p">Valid ID, address proof, PAN, and bank details. For companies, include incorporation documents.</div></div>
+          </div>
+          <div class="accordion">
+            <button aria-expanded="false"><span>Are titles verified?</span><i class="fa-solid fa-plus"></i></button>
+            <div class="content"><div class="p">Listings are bank‑verified. We still recommend an independent due‑diligence before bidding.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="container two-col">
+        <div>
+          <h2>Contact Us</h2>
+          <p class="subtle">Have questions? Our team is here to help 24/7.</p>
+          <ul class="bullets">
+            <li><i class="fa-solid fa-envelope"></i> support@bankeauctions.com</li>
+            <li><i class="fa-solid fa-phone"></i> +91 98765 43210</li>
+            <li><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</li>
+          </ul>
+        </div>
+        <div>
+          <form id="contactForm" novalidate>
+            <label for="name">Name</label>
+            <input id="name" name="name" class="input" placeholder="Your name" required/>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" class="input" placeholder="you@example.com" required/>
+            <label for="msg">Message</label>
+            <textarea id="msg" name="msg" placeholder="How can we help?" required></textarea>
+            <div class="mt-20">
+              <button class="btn btn-primary" type="submit"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
+            </div>
+            <p id="formStatus" class="subtle mt-20" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand"><img src="home 22.jpg" alt="logo"><strong>BankeAuctions</strong></div>
+        <p class="subtle mt-20">From discovery to documentation—your trusted partner for bank auctions across India.</p>
+      </div>
+      <div>
+        <h4>Useful Links</h4>
+        <div class="space-y-12 mt-20">
+          <a href="#">Blogs</a>
+          <a href="#">FAQs</a>
+          <a href="#">Bidder Manuals</a>
+          <a href="#">Downloads</a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <div class="space-y-12 mt-20">
+          <a href="#about">About us</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <div class="space-y-12 mt-20">
+          <a href="#"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+          <a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a>
+          <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="border-top:1px solid var(--border);padding:16px 0;text-align:center">
+      <small class="subtle">© <span id="year"></span> BankeAuctions. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <a href="#home" id="toTop" class="btn btn-primary" aria-label="Back to top" style="position:fixed;right:16px;bottom:16px;display:none"><i class="fa-solid fa-arrow-up"></i></a>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger?.addEventListener('click',()=>{
+      const open = mobileMenu.style.display === 'block';
+      mobileMenu.style.display = open ? 'none' : 'block';
+      mobileMenu.setAttribute('aria-hidden', open ? 'true' : 'false');
+    });
+
+    // Theme toggle (dark <-> darker)
+    const toggleTheme = document.getElementById('toggleTheme');
+    toggleTheme?.addEventListener('click',()=>{
+      document.documentElement.style.setProperty('--bg', '#ffffff');
+      document.documentElement.style.setProperty('--text', '#0b0e14');
+      document.documentElement.style.setProperty('--muted', '#445069');
+      document.documentElement.style.setProperty('--card', '#f6f8ff');
+      document.documentElement.style.setProperty('--border', '#dde3f1');
+      if(toggleTheme.dataset.mode==='light'){
+        // back to dark
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--text');
+        document.documentElement.style.removeProperty('--muted');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--border');
+        toggleTheme.dataset.mode='dark';
+        toggleTheme.innerHTML = '<i class="fa-solid fa-moon"></i>';
+      } else {
+        toggleTheme.dataset.mode='light';
+        toggleTheme.innerHTML = '<i class="fa-solid fa-sun"></i>';
+      }
+    });
+
+    // Carousel
+    const track = document.getElementById('track');
+    const slides = Array.from(track.children);
+    const nextBtn = document.getElementById('next');
+    const prevBtn = document.getElementById('prev');
+    const dotsWrap = document.getElementById('dots');
+    let index = 0, timer;
+
+    function renderDots(){
+      dotsWrap.innerHTML='';
+      slides.forEach((_,i)=>{
+        const d = document.createElement('button');
+        d.className = 'dot' + (i===index?' active':'');
+        d.setAttribute('aria-label','Go to slide ' + (i+1));
+        d.addEventListener('click',()=>go(i));
+        dotsWrap.appendChild(d);
+      });
+    }
+
+    function go(i){
+      index = (i+slides.length)%slides.length;
+      track.style.transform = `translateX(-${index*100}%)`;
+      renderDots();
+    }
+
+    function autoplay(){ timer = setInterval(()=>go(index+1), 4000); }
+    function stop(){ clearInterval(timer); }
+
+    nextBtn?.addEventListener('click',()=>{stop();go(index+1);autoplay();});
+    prevBtn?.addEventListener('click',()=>{stop();go(index-1);autoplay();});
+    document.querySelector('.carousel')?.addEventListener('mouseenter',stop);
+    document.querySelector('.carousel')?.addEventListener('mouseleave',autoplay);
+    renderDots();
+    autoplay();
+
+    // Counter animation for stats
+    const counters = [
+      {el: document.getElementById('stat1'), to: 1248},
+      {el: document.getElementById('stat2'), to: 87},
+      {el: document.getElementById('stat3'), to: 41235},
+      {el: document.getElementById('stat4'), to: 186}
+    ];
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const el = e.target; const target = Number(el.dataset.to || el.textContent) || 0;
+          let cur = 0; const end = Number(el.dataset.end) || target; const step = Math.ceil(end/60);
+          const t = setInterval(()=>{cur+=step; if(cur>=end){cur=end; clearInterval(t);} el.textContent = cur.toLocaleString();}, 20);
+          obs.unobserve(el);
+        }
+      })
+    },{threshold:.4});
+    const obs = observer; // alias
+    counters.forEach(c=>{c.el.dataset.end=c.to; obs.observe(c.el);});
+
+    // FAQ accordion
+    document.querySelectorAll('.accordion button').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const wrap = btn.parentElement; const open = wrap.classList.contains('open');
+        document.querySelectorAll('.accordion').forEach(a=>{a.classList.remove('open'); a.querySelector('button').setAttribute('aria-expanded','false');});
+        if(!open){wrap.classList.add('open'); btn.setAttribute('aria-expanded','true');}
+      })
+    })
+
+    // Reveal on scroll
+    const revObs = new IntersectionObserver((ents)=>{
+      ents.forEach(ent=>{if(ent.isIntersecting){ent.target.classList.add('visible');revObs.unobserve(ent.target);}})
+    },{threshold:.2});
+    document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+    // Back to top visibility
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll',()=>{
+      toTop.style.display = window.scrollY>500 ? 'inline-flex' : 'none';
+    });
+
+    // Contact form (demo validate)
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!form.checkValidity()){ status.textContent = 'Please fill all required fields correctly.'; status.style.color = 'var(--danger)'; return; }
+      status.textContent = 'Thanks! We\'ll get back to you shortly.';
+      status.style.color = 'var(--success)';
+      form.reset();
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

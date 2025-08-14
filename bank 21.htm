@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+     <title>Bank Auctions, Property Auctions, NPA Auctions, DRT Auctions, Forward Auctions</title>
+      <meta name="description" content="Find residential and commercial auction properties for sale from the leading Indian banks. View, Bid & Win Non Performing Assets (NPA), Bank Auction, Foreclosure and Sarfaesi Ausction Properties."/>
+      <meta name="Owner" content="BankeAuctions.com"/>
+	  <meta name="Copyright" content="BankeAuctions.com"/>
+      <meta name="classification" content="Banking Property Search"/>
+      <meta name="distribution" content="India"/>
+      <meta name="rating" content="General"/>
+      <meta name="audience" content="All"/>
+	  	 <link rel="icon" href="favicon.ico">
+    <!-- Google Fonts (Load First) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap & Other CSS -->
+    <link rel="stylesheet" href="https://www.bankeauctions.com/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://www.bankeauctions.com/assets/css/style.css">
+    <link rel="stylesheet" href="https://www.bankeauctions.com/assets/css/auction-table.css">
+	<link rel="stylesheet" href="https://www.bankeauctions.com/assets/css/faqs.css">
+		    <link rel="stylesheet" href="https://www.bankeauctions.com/assets/css/accordion.css">
+	    <link rel="stylesheet" href="https://www.bankeauctions.com/assets/css/carousel.css">
+    <link rel="stylesheet" href="https://www.bankeauctions.com/assets/css/owl.carousel.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+	<script src="https://www.bankeauctions.com/bankeauc/assets/js/jquery-2.1.3.min.js"></script>
+	<script src="https://www.bankeauctions.com/js/core-min.js" type="text/javascript"></script>
+	<script src="https://www.bankeauctions.com/js/sha256-min.js" type="text/javascript"></script>
+	 <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> -->
+	 <link rel="stylesheet" href="https://www.bankeauctions.com/css/colorbox.css" />
+			
+			
+		
+
+					<!-- Google Tag Manager -->
+			<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+			new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+			})(window,document,'script','dataLayer','GTM-WX7HFXL2');</script>
+			<!-- End Google Tag Manager -->
+
+
+
+      <!--[if lt IE 9]>
+      <script type="text/javascript" src="assets/js/html5.js"></script>
+      <![endif]-->
+	<script type="text/javascript">
+		$(document).ready(function() {
+			$("select").change(function() {
+				$(this).find("option:selected").each(function() {
+					if ($(this).attr("value") == "banker") {
+						$(".box").not(".banker").hide();
+						$(".banker").show();
+					} else {
+						$(".box").hide();
+					}
+				});
+			}).change();
+		});
+	
+		//document.addEventListener('contextmenu', event => event.preventDefault());
+
+		$(document).ready(function() {
+			//var pass = CryptoJS.SHA256(1236);			
+			$('.errorLogin').css('display', 'none');
+			$("#username").focus();
+			$('.keysubmit').keypress(function(e) {
+				if (e.which == 13) {
+
+					validateloginform();
+					return false; //<---- Add this line
+				}
+			});
+
+						$("#ddlLogin").change(function() {
+				$("#username").focus();
+				$(this).find("option:selected").each(function() {
+					if ($(this).attr("value") == "banker") {
+						$(".box").not(".banker").hide();
+						$(".banker").show();
+					} else {
+						$(".box").hide();
+					}
+				});
+			}).change();
+
+			$("#login_submit_form").submit(function() {
+				var loginType = $(this).find("option:selected").val();
+				var pass = $("#password").val();
+				var hash = CryptoJS.SHA256(pass);
+				var rpnaKey = $("#random_number_hash").val();
+				rpnaHash = hash + rpnaKey;
+				pass = CryptoJS.SHA256(rpnaHash);
+
+
+				$("#password").val(pass);
+
+				if (loginType == 'owner') {
+					var ckUrl = "https://www.bankeauctions.com/registration/chk_login";
+				} else {
+					var ckUrl = "https://www.bankeauctions.com/registration/chk_banker_login";
+				}
+
+				var formData = "user_name=" + $("[name=user_name]").val();
+				formData += "&user_id=" + $("[name=user_id]").val();
+				formData += "&password=" + $("[name=password]").val();
+				formData += "&captcha=" + $("[name=captcha]").val();
+				formData += "&submit1=" + $("[name=submit1]").val();
+				formData += "&login_as=" + $("[name=login_as]").val();
+				var val = 0;
+				$.ajax({
+					url: ckUrl, // 
+					type: "POST",
+					data: formData,
+					async: false,
+					success: function(result) {
+
+						var resultArr = result.split('|');
+
+						var response = resultArr[0];
+						var captchaCount = resultArr[1];
+						var captchaImg = resultArr[2];
+						//alert(response);	
+						if (response != 'success' ) //&& captchaCount >= 3
+						{
+							$("#captcha_cont").html(captchaImg);
+							//$(".hidCpcha").css('display', 'block');
+						}
+
+						if (response == 1) {
+							$(".errorLogin").css('display', 'block').html('<div class="flogout1"> You already have an active session;Force logout in existing session !! <a href=https://www.bankeauctions.com/registration/logout?csrf_test_name= style="color:#000;font-weight:bold;">Force Logout</a> </div>');
+							$("#password").val('');
+							$("#captchaLgn").val('');
+							return false;
+						} else if (response == 2) {
+							$(".errorLogin").css('display', 'block').html('Your account is blocked!<br> Please contact administrator to unblock it.');
+							$("#password").val('');
+							$("#captchaLgn").val('');
+							return false;
+						} else if (response == 3) {
+							$(".errorLogin").css('display', 'block').html('Invalid username or password..!');
+							$("#password").val('');
+							$("#captchaLgn").val('');
+							return false;
+						} else if (response == 4) {
+							$(".errorLogin").css('display', 'block').html('Invalid username or password..!<br/>Account will be blocked after 5 failed attempt!');
+							$("#password").val('');
+							$("#captchaLgn").val('');
+							return false;
+						} else if (response == 5) {
+							$(".errorLogin").css('display', 'block').html('Your account has been blocked!<br> Please contact administrator to unblock it.');
+							$("#password").val('');
+							$("#captchaLgn").val('');
+							return false;
+						} else if (response == 6) {
+							$(".errorLogin").css('display', 'block').html('Please Enter Valid Captcha Code');
+							$("#password").val('');
+							$("#captchaLgn").val('');
+							return false;
+						}  else if (response == 7) {
+							$(".errorLogin").css('display', 'block').html('IP address '+' (223.226.240.195) '+' already assigned to some other bidder.<br> Please try login from other IP address');
+							$("#password").val('');
+							$("#captchaLgn").val('');
+							return false;
+						}else {
+							val = 1;
+							return true;
+						}
+
+					}
+
+
+				});
+				if (val == 1) {
+					return true;
+				}
+
+				return false;
+
+			});
+
+		});
+
+		$(document).on('click', '.btn-close', function() {
+			$(".errorLogin").css('display', 'none').html("");
+			$("#username").val("");
+			$("#txtLoginID").val("");
+			$("#password").val("");
+			$("#captchaLgn").val("");
+
+		});
+	
+		function validateloginform() {
+			$(".errorLogin").text("");
+			//$("#lblError").removeClass('error');
+			var usertype = $("#ddlLogin").val();
+			var userid = $("#txtLoginID").val();
+			var username = $("#username").val();
+			var password = $("#password").val();
+			var captcha = $("#captchaLgn").val();
+			if (usertype == 'owner') {
+				if (username == '') {
+					$(".errorLogin").css('display', 'block').text("Please Enter Email ID");
+					//$("#lblError").addClass('error');
+				} else {
+					if (password == '') {
+						$(".errorLogin").css('display', 'block').text("Please Enter Password");
+						//$("#lblError").addClass('error');
+					} else if (captcha == '') //$('.hidCpcha').css('display') == 'block' && 
+					{
+						$(".errorLogin").css('display', 'block').text("Please Enter Captcha Code");
+					} else {
+						$(".errorLogin").css('display', 'none');
+						$("#login_submit_form").trigger("submit");
+					}
+				}
+			}
+			if (usertype == 'banker') {
+				if (username == '') {
+					$(".errorLogin").css('display', 'block').text("Please Enter Email");
+
+				} else if (password == '') {
+					$(".errorLogin").css('display', 'block').text("Please Enter Password");
+
+				} else if (userid == '') {
+					$(".errorLogin").css('display', 'block').text("Please Enter User ID");
+
+				} else if (captcha == '') //$('.hidCpcha').css('display') == 'block' && 
+				{
+					$(".errorLogin").css('display', 'block').text("Please Enter Captcha Code");
+				} else {
+					$(".errorLogin").css('display', 'none');
+					$("#login_submit_form").trigger("submit");
+				}
+			}
+		}
+	</script>
+	<script type="text/javascript">
+		var tmonth= [];
+		tmonth['0'] = 'Jan';
+		tmonth['1'] = 'Feb';
+		tmonth['2'] = 'Mar';
+		tmonth['3'] = 'Apr';
+		tmonth['4'] = 'May';
+		tmonth['5'] = 'Jun';
+		tmonth['6'] = 'Jul';
+		tmonth['7'] = 'Aug';
+		tmonth['8'] = 'Sep';
+		tmonth['9'] = 'Oct';
+		tmonth['10'] = 'Nov';
+		tmonth['11'] = 'Dec';
+
+		var d=new Date();
+		var clientTimeStamp = d.getTime();
+		var timeStamp = parseInt(1755067007)*1000;
+
+		var diffTimeStamp = timeStamp - clientTimeStamp;
+
+		function GetClock(){
+			var d=new Date();
+			var clientTimeStamp = d.getTime();
+			d.setTime(clientTimeStamp + diffTimeStamp);
+			var nmonth=d.getMonth(),ndate=d.getDate(),nyear=d.getYear();
+			if(nyear<1000) nyear+=1900;
+
+			var nhour=d.getHours(),nmin=d.getMinutes(),nsec=d.getSeconds();
+			if(nmin<=9) nmin="0"+nmin
+			if(nsec<=9) nsec="0"+nsec;
+
+			//document.getElementById('clockbox').innerHTML=""+tmonth[nmonth]+"/"+" "+ndate+"/ "+nyear+" "+nhour+":"+nmin+":"+nsec+"";
+			document.getElementById('clockbox').innerHTML=ndate+"-"+tmonth[nmonth]+"-"+nyear+" "+nhour+":"+nmin+":"+nsec+"";
+
+			timeStamp += 1000;
+		}
+
+		jQuery(document).ready(function(){ 
+			GetClock();
+			setInterval(GetClock,1000);
+		});
+	</script>
+	<style>
+		.errorLogin {
+			color: #F00;
+			font-size: 12px;
+			text-align: center;
+			width: 100%;
+			float: left;
+			background: #ffd5d5;
+			padding: 5px 0;
+			margin: 5px 0;
+		}
+		.flogout1 {
+			padding: 0 10px;
+			font-size: 12px;
+			-moz-border-radius: 2px;
+			-webkit-border-radius: 2px;
+			border-radius: 2px;
+			text-align: center;
+			color:#f00;
+		}
+
+
+		/*.mlb{background: #29468c !important;padding: 10px 15px !important;color: #ffffff !important;border-radius: 3px;}*/
+	</style>
+	<style>
+::placeholder {
+  color: #000 !important;
+  opacity: 1 !important;
+}
+</style>
+</head>
+<body>
+	<header class="header">
+		<div class="container p-0">
+		    <div class="row align-items-center text-center text-md-start">
+			   <div class="col-md-2 col-sm-4 mb-2 col-lg-2 mb-md-0 clok-bx">
+				  <i class="bi bi-clock icons"></i> <span id="clockbox" >08-Feb-2025 15:31:12 </span>
+			   </div>
+			   <!-- <div class="col-md-2 col-lg-2 mb-2 mb-md-0 d-flex align-items-center justify-content-center text-white text-center">
+				<i class="bi bi-clock icons me-2"></i> <span id="live-date-time"></span>				
+			 </div> -->
+			   <div class="col-md-4 col-sm-8 mb-2 col-lg-5 mb-md-0 text-center call-bx">
+				  <i class="bi bi-telephone-fill icons"></i> +91-124-4302020 / 21 / 22 / 23  |  +91-7291981124 / 1125 / 1126
+			   </div>
+			   <div class="col-md-4 col-sm-6 mb-2 col-lg-3 mb-md-0 mail-bx text-break">
+				  <i class="bi bi-envelope-fill icons"></i>
+				  <a href="mailto:support@bankeauctions.com">support@bankeauctions.com</a>
+			   </div>
+			   <div class="col-md-2 col-sm-6 col-lg-2 text-center text-md-end gpay-bx">
+				  <a href="https://play.google.com/store/apps/details?id=com.c1.bankeauctions" class="google-play" target="_blank">
+					<img src="https://www.bankeauctions.com/assets/images/app logo.png" alt="Get it on Google Play">
+				  </a>
+			   </div>
+		    </div>
+		</div>
+	</header>
+	
+	<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+		<div class="container ms-auto ">
+	 
+		    <!-- Logo -->
+		    <div class="col-lg-2 col-3 col-md-3 logo-box p-0">
+			   <a href="https://www.bankeauctions.com/"><span class="logo text-start"></span></a>
+		    </div>
+	 
+		    <!-- Register & Login -->
+			<div class="col-lg-2 col-6 col-md-7 ms-auto text-end btt order-lg-2">
+			   <ul class="list-inline m-0 p-0 py-lg-2">
+				  <li class="list-inline-item nav-item"><a href="https://www.bankeauctions.com/registration/signup" class="btn custom-login-btn">Register</a></li>
+				 <li class="list-inline-item nav-item"><a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal" class="btn custom-login-btn">Login</a></li>
+			   </ul>
+		    </div>
+	 
+		    <!-- Navbar -->
+		    <div class="col-lg-8 col-2 col-md-1 ">
+			   <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+				  <span class="navbar-toggler-icon"></span>
+			   </button>
+	 
+			   <div class="offcanvas offcanvas-start d-lg-none" id="offcanvasNavbar">
+				  <div class="offcanvas-header">
+					 <h6 class="text-white">Menu</h6>
+					 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+				  </div>
+				  <div class="offcanvas-body">
+					 <ul class="navbar-nav ms-auto">
+						<li class="nav-item"><a class="nav-link active" href="https://www.bankeauctions.com/">HOME</a></li>
+						<br>
+						<li class="nav-item"><a class="nav-link " href="https://www.bankeauctions.com/about-us">ABOUT US</a></li>
+						<br>
+						<li class="nav-item nav-premium"><a class="nav-link" href="https://auctiononclick.com/home/premiumServices">PREMIUM SERVICES</a></li>
+						<br>
+						<li class="nav-item"><a class="nav-link " href="https://www.bankeauctions.com/buy-dsc">DSC</a></li>
+						<br>
+						<li class="nav-item"><a class="nav-link " href="https://www.bankeauctions.com/resources">RESOURCES</a></li>
+						<br>
+						<li class="nav-item"><a class="nav-link" href="https://bankeauctions.com/Bidding_Process_Flow_for_Bank_E_auction.pdf" target="_blank">BIDDER MANUALS</a></li>
+						<br>
+						<li class="nav-item"><a class="nav-link " href="https://www.bankeauctions.com/contactus.html">CONTACT US</a></li>
+					 </ul>
+				  </div>
+			   </div>
+	 
+			   <!-- Desktop Navbar -->
+			   <div class="collapse navbar-collapse d-none d-lg-block align-items-center me-3">
+				  <ul class="navbar-nav ms-auto">
+					 <li class="nav-item"><a class="nav-link active" href="https://www.bankeauctions.com/">HOME</a></li>
+					 <li class="nav-item"><a class="nav-link " href="https://www.bankeauctions.com/about-us">ABOUT US</a></li>
+					 <li class="nav-item nav-premium"><a class="nav-link" target="_blank" href="https://auctiononclick.com/home/premiumServices">PREMIUM SERVICES</a></li>
+					 <li class="nav-item"><a class="nav-link " href="https://www.bankeauctions.com/buy-dsc">DSC</a></li>
+					 <li class="nav-item"><a class="nav-link " href="https://www.bankeauctions.com/resources">RESOURCES</a></li>
+					 <li class="nav-item"><a class="nav-link" href="https://bankeauctions.com/Bidding_Process_Flow_for_Bank_E_auction.pdf" target="_blank">BIDDER MANUALS</a></li>
+					 <li class="nav-item"><a class="nav-link " href="https://www.bankeauctions.com/contact-us">CONTACT US</a></li>
+				  </ul>
+			   </div>
+		    </div>  
+		</div>
+ </nav>
+
+ <!-- Modal Login -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="carousel-section">
+        <div class="card-header text-center text-white" style="display: flex;justify-content: space-between;">
+				<h5 class="mb-0 p-0">USER LOGIN</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+        
+      </div>
+      <div class="modal-body">
+        <form action="/registration/checklogintype" method="post" id="login_submit_form" autocomplete="off">
+						<input type="hidden" name="ci_csrf_token" value="" />
+				<input type="hidden" value="5a4a1eec30ee50e1ff2fbbd9c4f214713a6867c73ecf4816e0529cfb8235cda6" name="random_number_hash" id="random_number_hash">
+          <div class="mb-2">
+            <select class="form-select"  name="login_as" id="ddlLogin"title="Login As">
+				<option value="owner">Bidder/All</option>
+				<option value="banker">Banker/Viewer</option>
+			</select>
+          </div>
+          <div class="mb-2">
+			<input type="email" class="form-control keysubmit" name="user_name" id="username" title="Login ID" value="" placeholder="Email address"  required="">
+		  </div>
+		  <div class="mb-2 banker box">
+			<input id="" class="form-control keysubmit" id="txtLoginID" name="user_id" placeholder="User ID"  type="text" title="User ID" required="">
+		  </div>
+		  <div class="mb-2">
+		    <input type="hidden" name="track" value="">
+            <input type="hidden" name="auctionID" value="">
+			<input type="password" class="form-control keysubmit" name="password" title="Password" id="password" placeholder="Password" required="">
+		  </div>		  
+		  <div class="mb-2 d-flex justify-content-between  align-items-center">
+			<span id="captcha_cont"><img src="https://www.bankeauctions.com/public/uploads/images/1755067007.6622.jpg" width="120" height="39" style="border:0;" alt=" " /></span>  
+			<input name="captcha" id="captcha" type="text" value="" style="width:160px;" placeholder="Enter the result" class="form-control" required=""> 						
+		  </div>
+		  <div class="mb-1" style="float:left;">
+			<!-- <button type="button" class="btn btn-primary text-center login" onclick="validateloginform();" style="width: 100%;">LOGIN</button> -->
+			<a href="javascript:void(0);" style="width: 100%;display: inline-block;" class= "btn btn-primary text-center login" onclick="validateloginform();">LOGIN</a>
+			<input type="hidden" value="LOGIN" name="submit1">
+		</div>
+		<div class="m-2" style="float: right;">
+		  <a href="https://www.bankeauctions.com/registration/resetpassword" class="forgot_password text-dark fw-bold">Reset Password?</a>
+		</div>
+		<br style="clear: both;">
+		<span class="errorLogin"></span>
+        </form>
+      </div>
+     
+    </div>
+  </div>
+  </div>
+
+<section class="carousel-section py-0 position-relative">
+	<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+
+		<div class="carousel-indicators">
+						<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+						<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" class="" aria-current="true" aria-label="Slide 2"></button>
+						<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" class="" aria-current="true" aria-label="Slide 3"></button>
+						<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" class="" aria-current="true" aria-label="Slide 4"></button>
+						<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" class="" aria-current="true" aria-label="Slide 5"></button>
+						<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" class="" aria-current="true" aria-label="Slide 6"></button>
+						<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="6" class="" aria-current="true" aria-label="Slide 7"></button>
+					 </div>
+
+	     <div class="carousel-inner hmslider-box text-break">
+		
+		<div class="carousel-item active" data-bs-interval="2000">
+		    <a target="_blank" href="https://bankeauctions.com/hdbfs">
+				<img src="https://www.bankeauctions.com//public/uploads/news_blog/8117d0e765c160ccf6dd395ee326ce3e.png" class="d-block w-100" alt="HBD Financial Services Limited">
+			</a>
+		    <!-- <div class="carousel-caption text-start d-none d-lg-block p-0">
+			<div class="container p-0">
+				<h1 class="heading1">PROPERTY <br> AUCTION</h1>
+				<p class="headingtop">Best chance to buy your dream property</p>
+				<p class="headingbottom"><strong>Date:</strong> January 2025 &nbsp; | &nbsp; <strong>Location:</strong> PAN India</p>
+				<a href="#" class="btn btn-primary">View Details</a>
+			</div>			  
+		    </div> -->
+		</div>
+			
+		<div class="carousel-item " data-bs-interval="2000">
+		    <a target="_blank" href="https://bankeauctions.com/sbicap1">
+				<img src="https://www.bankeauctions.com//public/uploads/news_blog/4bfb1bca114cd6805c5223e4da8eb26b.png" class="d-block w-100" alt="PACL">
+			</a>
+		    <!-- <div class="carousel-caption text-start d-none d-lg-block p-0">
+			<div class="container p-0">
+				<h1 class="heading1">PROPERTY <br> AUCTION</h1>
+				<p class="headingtop">Best chance to buy your dream property</p>
+				<p class="headingbottom"><strong>Date:</strong> January 2025 &nbsp; | &nbsp; <strong>Location:</strong> PAN India</p>
+				<a href="#" class="btn btn-primary">View Details</a>
+			</div>			  
+		    </div> -->
+		</div>
+			
+		<div class="carousel-item " data-bs-interval="2000">
+		    <a target="_blank" href="https://auctiononclick.com/propertylisting?bank=161">
+				<img src="https://www.bankeauctions.com//public/uploads/news_blog/fd677449482d140e44b305003b72e99e.png" class="d-block w-100" alt="Yes Bank">
+			</a>
+		    <!-- <div class="carousel-caption text-start d-none d-lg-block p-0">
+			<div class="container p-0">
+				<h1 class="heading1">PROPERTY <br> AUCTION</h1>
+				<p class="headingtop">Best chance to buy your dream property</p>
+				<p class="headingbottom"><strong>Date:</strong> January 2025 &nbsp; | &nbsp; <strong>Location:</strong> PAN India</p>
+				<a href="#" class="btn btn-primary">View Details</a>
+			</div>			  
+		    </div> -->
+		</div>
+			
+		<div class="carousel-item " data-bs-interval="2000">
+		    <a target="_blank" href="https://bankeauctions.com/hhfl">
+				<img src="https://www.bankeauctions.com//public/uploads/news_blog/e515383860d4e93621691430c7dec924.png" class="d-block w-100" alt="Hinduja Finance">
+			</a>
+		    <!-- <div class="carousel-caption text-start d-none d-lg-block p-0">
+			<div class="container p-0">
+				<h1 class="heading1">PROPERTY <br> AUCTION</h1>
+				<p class="headingtop">Best chance to buy your dream property</p>
+				<p class="headingbottom"><strong>Date:</strong> January 2025 &nbsp; | &nbsp; <strong>Location:</strong> PAN India</p>
+				<a href="#" class="btn btn-primary">View Details</a>
+			</div>			  
+		    </div> -->
+		</div>
+			
+		<div class="carousel-item " data-bs-interval="2000">
+		    <a target="_blank" href="https://bankeauctions.com/pchfl">
+				<img src="https://www.bankeauctions.com//public/uploads/news_blog/3da225dc01733f260b7fda846877274b.png" class="d-block w-100" alt="Piramal Capital and Housing Finance Ltd.">
+			</a>
+		    <!-- <div class="carousel-caption text-start d-none d-lg-block p-0">
+			<div class="container p-0">
+				<h1 class="heading1">PROPERTY <br> AUCTION</h1>
+				<p class="headingtop">Best chance to buy your dream property</p>
+				<p class="headingbottom"><strong>Date:</strong> January 2025 &nbsp; | &nbsp; <strong>Location:</strong> PAN India</p>
+				<a href="#" class="btn btn-primary">View Details</a>
+			</div>			  
+		    </div> -->
+		</div>
+			
+		<div class="carousel-item " data-bs-interval="2000">
+		    <a target="_blank" href="https://bankeauctions.com/esfb">
+				<img src="https://www.bankeauctions.com//public/uploads/news_blog/e50d3ffffa3b48de4b2f228ba5f3ec53.png" class="d-block w-100" alt="Equitas Small Finance Bank">
+			</a>
+		    <!-- <div class="carousel-caption text-start d-none d-lg-block p-0">
+			<div class="container p-0">
+				<h1 class="heading1">PROPERTY <br> AUCTION</h1>
+				<p class="headingtop">Best chance to buy your dream property</p>
+				<p class="headingbottom"><strong>Date:</strong> January 2025 &nbsp; | &nbsp; <strong>Location:</strong> PAN India</p>
+				<a href="#" class="btn btn-primary">View Details</a>
+			</div>			  
+		    </div> -->
+		</div>
+			
+		<div class="carousel-item " data-bs-interval="2000">
+		    <a target="_blank" href="https://bankeauctions.com/axisbank">
+				<img src="https://www.bankeauctions.com//public/uploads/news_blog/78019c92d203f9b7819a0e7c69faf3d2.jpg" class="d-block w-100" alt="Axis Bank">
+			</a>
+		    <!-- <div class="carousel-caption text-start d-none d-lg-block p-0">
+			<div class="container p-0">
+				<h1 class="heading1">PROPERTY <br> AUCTION</h1>
+				<p class="headingtop">Best chance to buy your dream property</p>
+				<p class="headingbottom"><strong>Date:</strong> January 2025 &nbsp; | &nbsp; <strong>Location:</strong> PAN India</p>
+				<a href="#" class="btn btn-primary">View Details</a>
+			</div>			  
+		    </div> -->
+		</div>
+					
+		<button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+			<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Previous</span>
+		   </button>
+		   <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+			<span class="carousel-control-next-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Next</span>
+		   </button>
+	 </div>
+	    
+	</div>
+
+	</section>
+
+
+<div class="container-fluid search-section">      
+	<div class="container p-0">
+	    <h2 class="text-start h2">YOUR SEARCH FOR A PROPERTY ENDS HERE</h2>
+ 
+	    <!--<div class="category-tabs table-responsive">
+		   <a href="#" class="active">RESIDENTIAL</a>
+		   <a href="#">COMMERCIAL</a>
+		   <a href="#">AGRICULTURAL</a>
+		   <a href="#">INDUSTRIAL</a>
+		   <a href="#">OTHER</a>
+	    </div>-->
+ 
+
+	    <div class="row g-2">
+			<div class="col-lg-3">
+						<div class="search-input">
+							<i class="bi bi-house-check-fill search-icon"></i>
+							<select class="form-select" id="bank_id">
+							    <option selected disabled>Organisation/Bank Name</option>
+															    <option value="253">Aadhar Housing Finance Ltd.</option>
+															    <option value="146">Aavas Financers Limited</option>
+															    <option value="120">Abhyudaya Co-operative Bank Ltd</option>
+															    <option value="179">Adani Housing Finance Private Limited</option>
+															    <option value="168">Aditya Birla Capital</option>
+															    <option value="41">Alchemist Asset Reconstructions Co Ltd</option>
+															    <option value="76">Allahabad Bank</option>
+															    <option value="207">Amtek Auto Limited</option>
+															    <option value="316">Anand Rathi Global Finance Limited</option>
+															    <option value="17">Andhra Bank</option>
+															    <option value="164">Andhra Pradesh Grameena Vikas Bank</option>
+															    <option value="151">APAC Financial Services Private Limited</option>
+															    <option value="212">Apeejay Tea Limited</option>
+															    <option value="171">Apna Sahakari Bank Ltd</option>
+															    <option value="308">Aptus Value Housing Finance India Ltd.</option>
+															    <option value="284">Areion Finserve Pvt. Ltd.</option>
+															    <option value="55">Arms</option>
+															    <option value="169">ART Housing Finance (India) Limited</option>
+															    <option value="122">ASREC (India) Limited</option>
+															    <option value="213">ASREC India Limited</option>
+															    <option value="40">Asset Reconstruction Company India Ltd</option>
+															    <option value="223">AU Small Finance Bank</option>
+															    <option value="285">Authum Investment & Infrastructure Ltd</option>
+															    <option value="238">Auxilo Finserve Pvt. Ltd.</option>
+															    <option value="61">Axis Bank</option>
+															    <option value="209">Bajaj Finance Limited</option>
+															    <option value="14">Bank of Baroda</option>
+															    <option value="274">Bank of Ceylon</option>
+															    <option value="42">Bank Of India</option>
+															    <option value="13">Bank of Maharashtra</option>
+															    <option value="245">Baroda Gujarat Gramin Bank</option>
+															    <option value="115">Baroda Rajasthan Kshetriya Gramin Bank</option>
+															    <option value="170">Bharat CO-operative Bank (Mumbai) Limited</option>
+															    <option value="200">BLB Limited</option>
+															    <option value="83">Bombay Mercantile Co-operative Bank Ltd</option>
+															    <option value="75">Brahmawart Commercial Co-Operative Bank</option>
+															    <option value="16">CAG Bank</option>
+															    <option value="18">Canara Bank</option>
+															    <option value="104">Capital First Home Finance Limited</option>
+															    <option value="203">Capri Global Capital Limited</option>
+															    <option value="174">Caspian Impact Investments Private Limited</option>
+															    <option value="216">Castex Technologies Limited</option>
+															    <option value="19">Central Bank Of India</option>
+															    <option value="208">Central Madhya Pradesh Gramin Bank</option>
+															    <option value="159">CFM Asset Reconstruction Private Limited</option>
+															    <option value="278">Chhattisgarh Rajya Gramin Bank</option>
+															    <option value="73">CitiBank</option>
+															    <option value="307">Citiwide Financial Services Limited</option>
+															    <option value="57">CITIZENCREDIT Co-Operative Bank Ltd.</option>
+															    <option value="188">City Union Bank Ltd.</option>
+															    <option value="228">Clix Capital Services Pvt. Ltd.</option>
+															    <option value="229">Clix Housing Finance Limited</option>
+															    <option value="178">Coastal Local Area Bank Ltd.</option>
+															    <option value="58">Competent Authority and Administrator (Ministry of Finance), Delhi</option>
+															    <option value="38">Corporation Bank</option>
+															    <option value="221">Credila Financial Services Limited</option>
+															    <option value="237">CSB Bank Ltd.</option>
+															    <option value="234">DBS Bank Limited</option>
+															    <option value="92">DCB Bank Ltd</option>
+															    <option value="111">Delhi High Court</option>
+															    <option value="123">Demo</option>
+															    <option value="11">DENA BANK</option>
+															    <option value="148">Deutsche Bank</option>
+															    <option value="138">Dhanlaxmi Bank</option>
+															    <option value="251">DMI Finance Private Limited</option>
+															    <option value="128">DMI Housing Finance Pvt Ltd</option>
+															    <option value="108">Doha Bank</option>
+															    <option value="80">DRT II Ahmedabad</option>
+															    <option value="116">DRT III Delhi</option>
+															    <option value="297">Dua Associates</option>
+															    <option value="270">Easy Home Finance Limited</option>
+															    <option value="59">ECL Finance Limited</option>
+															    <option value="98">Edelweiss Asset Reconstruction Company Ltd, Kalina, Mumbai-BO</option>
+															    <option value="100">Edelweiss Housing Finance Limited</option>
+															    <option value="141">Edelweiss Retail Finance Ltd</option>
+															    <option value="293">Electronica Finance Limited</option>
+															    <option value="195">Encore Asset Reconstruction Company Private Limited</option>
+															    <option value="232">ENLIST MANAGEMENT CONSULTANTS PVT LTD.</option>
+															    <option value="309">ENN ENN Capital Pvt. Ltd.</option>
+															    <option value="259">Equitas Small Finance Bank</option>
+															    <option value="153">Fast Track Corporation</option>
+															    <option value="248">FEDBANK FINANCIAL SERVICES LTD.</option>
+															    <option value="96">Federal Bank Ltd</option>
+															    <option value="140">GIC Housing Finance Ltd</option>
+															    <option value="314">Godrej Finance Limited</option>
+															    <option value="256">GP Parsik Sahakari Bank LTD</option>
+															    <option value="266">Grihum Housing Finance Limited</option>
+															    <option value="279">GS Mahanagar Co-operative Bank Ltd.</option>
+															    <option value="313">Gujarat Gramin Bank</option>
+															    <option value="230">HANSHITHA MANAGEMENT SERVICES</option>
+															    <option value="318">Hawk Capital Private Limited</option>
+															    <option value="152">HDB Financial Services Limited</option>
+															    <option value="43">HDFC Bank</option>
+															    <option value="225">Heritage Finlease Limited</option>
+															    <option value="199">Hinduja Housing Finance Limited</option>
+															    <option value="27">HUDCO</option>
+															    <option value="181">IARC-BOB-CORP-12/08-09 Trust</option>
+															    <option value="64">ICICI Bank</option>
+															    <option value="282">ICICI Bank.</option>
+															    <option value="9">IDBI BANK Ltd.</option>
+															    <option value="185">IDBI Trusteeship Services Limited</option>
+															    <option value="91">IDFC FIRST BANK LIMITED</option>
+															    <option value="139">IFCI Limited</option>
+															    <option value="294">IFL Finance Limited</option>
+															    <option value="158">IIFL Home Finance Limited</option>
+															    <option value="180">IKF Finance Limited</option>
+															    <option value="190">IKF Home Finance Limited</option>
+															    <option value="162">India Exim Bank</option>
+															    <option value="149">India RF</option>
+															    <option value="167">India Shelter Finance Corporation Ltd.</option>
+															    <option value="183">Indiabulls Asset Reconstruction Company Limited</option>
+															    <option value="20">Indian Bank</option>
+															    <option value="21">Indian Overseas Bank</option>
+															    <option value="132">Indraprastha Sehkari Bank Ltd.</option>
+															    <option value="144">IndusInd Bank</option>
+															    <option value="154">INTEC Capital Limited</option>
+															    <option value="70">International Asset Reconstruction Company Pvt. Ltd.</option>
+															    <option value="35">Invent Assets Securitisation and Reconstruction Pvt Ltd</option>
+															    <option value="56">IREDA</option>
+															    <option value="33">ISARC</option>
+															    <option value="258">J.C. Flowers Asset Reconstruction Pvt. Ltd.</option>
+															    <option value="147">Jai Bhavani Sahakari Sakhar Karkhana Ltd.</option>
+															    <option value="271">Jammu & Kashmir Bank</option>
+															    <option value="296">Janata Sahakari Bank Ltd., Pune</option>
+															    <option value="93">JM Financial Asset Reconstruction Company Ltd.</option>
+															    <option value="107">Joginder Central Cooperative Bank Ltd.</option>
+															    <option value="304">Justice (Retd.) R. M. Lodha Committee</option>
+															    <option value="305">Justice (Retd.) R. M. Lodha Committee (PACL)</option>
+															    <option value="109">KAKATIYA ENGINEERING EQUIPMENTS PRIVATE LIMITED</option>
+															    <option value="243">Kalptaru Fincap Limited</option>
+															    <option value="101">Kanakmahalakshmi Co-Operative Bank Ltd.</option>
+															    <option value="50">Kapol Cooperative Bank</option>
+															    <option value="156">Karad Urban Co-operative Bank Ltd.</option>
+															    <option value="137">Karnataka Bank Ltd</option>
+															    <option value="288">Karur Vysya Bank</option>
+															    <option value="105">Karvy Financial Services Ltd.</option>
+															    <option value="175">KAY & Partners ( Behalf of Caspian Impact Investments Pvt. Ltd. )</option>
+															    <option value="255">KEB Hana Bank</option>
+															    <option value="283">Kerala Gramin Bank</option>
+															    <option value="194">Keshav Sehkari Bank Ltd.</option>
+															    <option value="214">KIFS Housing Finance Limited</option>
+															    <option value="29">Kotak Mahindra Bank</option>
+															    <option value="286">Kotak Mahindra Bank.</option>
+															    <option value="127">Kuruhinasetty Souharda Credit Co-Operative Ltd</option>
+															    <option value="131">Lakshmi Vilas Bank</option>
+															    <option value="85">LIC HOUSING FINANCE LIMITED</option>
+															    <option value="210">Life Insurance Corporation of India</option>
+															    <option value="79">Liquidator</option>
+															    <option value="155">Luminary Professional Services Pvt. Ltd.</option>
+															    <option value="197">M/s Elexa Resolution Advisors LLP.</option>
+															    <option value="166">M/s Mahavir Hanuman Developers Private Limited</option>
+															    <option value="289">Madhya Pradesh Financial Corporation</option>
+															    <option value="267">Madhyanchal Gramin Bank</option>
+															    <option value="46">Maharashtra Gramin Bank</option>
+															    <option value="82">MAHARASHTRA STATE FINANCIAL CORPORATION</option>
+															    <option value="287">Mahindra & Mahindra Financial Services Limited</option>
+															    <option value="281">Mamta Housing Finance Company Pvt. Ltd.</option>
+															    <option value="261">Manappuram Finance Limited</option>
+															    <option value="99">Mandhana Industries Limited</option>
+															    <option value="298">ManiBhavnam Home Finance India Pvt. Ltd.</option>
+															    <option value="240">Mashrebank PSC</option>
+															    <option value="192">Maximus ARC Limited</option>
+															    <option value="87">MELIORA ASSET RECONSTRUCTION COMPANY LIMITED</option>
+															    <option value="272">Mumbai District Central Co-op. Bank Ltd</option>
+															    <option value="172">Muthoot Housing Finance Company Limited</option>
+															    <option value="77">Nabadwip Cooperative Credit Bank Ltd.</option>
+															    <option value="252">NABSAMRUDDHI Finance Limited</option>
+															    <option value="204">Nagpur Nagarik Sahakari Bank Limited</option>
+															    <option value="239">Namdev Finvest Private Limited</option>
+															    <option value="52">National Stock Exchange of India Limited</option>
+															    <option value="275">National Urban Cooperative Bank Ltd.</option>
+															    <option value="119">Navabharat Co-Operative Urban Bank Ltd</option>
+															    <option value="315">NeoGrowth Credit Pvt. Ltd.</option>
+															    <option value="84">New Habitat Housing Finance and Development Limited</option>
+															    <option value="176">NISSAN RENAULT FINANCIAL SERVICES INDIA PVT. LTD.</option>
+															    <option value="125">NKGSB CO-OP BANK LTD</option>
+															    <option value="269">Omkara Assets Reconstruction Private Limited</option>
+															    <option value="142">Omkara Assets Reconstruction Pvt Ltd</option>
+															    <option value="10">Oriental Bank of Commerce</option>
+															    <option value="130">Orix Leasing and Financial Services India Ltd</option>
+															    <option value="254">OXYZO Financial Services Private Limited</option>
+															    <option value="145">PARDOS REAL ESTATE MANAGEMENT SERVICES PRIVATE LIMITED</option>
+															    <option value="44">Pegasus Assets Reconstruction Pvt Ltd</option>
+															    <option value="28">Phoenix ARC Private Limited.</option>
+															    <option value="198">Piramal Finance Ltd.</option>
+															    <option value="45">PNB Housing Finance Limited</option>
+															    <option value="317">Pochampally Co-Op. Urban Bank Ltd</option>
+															    <option value="217">Poonawalla Housing Finance Limited</option>
+															    <option value="246">Power Finance Corporation Ltd.</option>
+															    <option value="89">Pridhvi Asset Reconstruction and Securitisation Company Ltd</option>
+															    <option value="94">Prosper Housing finance Ltd</option>
+															    <option value="22">Punjab & Sind Bank</option>
+															    <option value="301">Punjab Financial Corporation</option>
+															    <option value="319">Punjab Gramin Bank</option>
+															    <option value="12">Punjab National Bank</option>
+															    <option value="117">Quetzel Furniture Systems Private Limited</option>
+															    <option value="106">Quikr</option>
+															    <option value="66">Quikr Realty Limited</option>
+															    <option value="311">Rajasthan Gramin Bank</option>
+															    <option value="262">Rajasthan Marudhara Gramin Bank</option>
+															    <option value="295">Rajvanshi And Associates Enforcement Consultants Private Limited</option>
+															    <option value="62">Ramalingam Medical Educational and Charitable Trust</option>
+															    <option value="303">Ratnaafin Capital Private Limited</option>
+															    <option value="60">Ratnakar Bank Limited</option>
+															    <option value="121">RBL BANK LIMITED</option>
+															    <option value="165">Reliance Asset Reconstruction Company Limited</option>
+															    <option value="250">Reliance Commercial Finance Limited</option>
+															    <option value="231">Religare Housing Development Finance Corporation Limited</option>
+															    <option value="184">Religare Housing Development Finance Corporation Ltd.</option>
+															    <option value="135">Repco Home Finance Ltd</option>
+															    <option value="280">Saurashtra Gramin Bank</option>
+															    <option value="260">SAVE HOUSING FINANCE LIMITED</option>
+															    <option value="227">Sawai Madhopur Urban Co-Operative Bank Ltd.</option>
+															    <option value="90">SBI Factors Limited</option>
+															    <option value="65">SBICAP Trustee Company Ltd.</option>
+															    <option value="249">SBM Bank (India) Ltd.</option>
+															    <option value="47">Securities and Exchange Board of India</option>
+															    <option value="277">Sewa Grih Rin Limited</option>
+															    <option value="191">SHAMRAO VITHAL CO-OPERATIVE BANK LTD.</option>
+															    <option value="247">Shree Mahayogi Lakshamamma Co-Op Bank Limited</option>
+															    <option value="113">Shriram city Union Finance Ltd.</option>
+															    <option value="263">SHRIRAM FINANCE LIMITED</option>
+															    <option value="78">Shriram Housing Finance Limited</option>
+															    <option value="163">SICOM LIMITED</option>
+															    <option value="177">SIR M. VISVESVARAYA CO - OPERATIVE BANK LTD.</option>
+															    <option value="36">Small Industries Development Bank Of India</option>
+															    <option value="133">South Indian Bank Ltd.</option>
+															    <option value="235">SPLOCA ( The Special Officer & Competent Authority )</option>
+															    <option value="306">Sri Gokarnanath Co-operative Bank Limited</option>
+															    <option value="312">Sri Guru Raghavendra Sahakara Bank Niyamitha</option>
+															    <option value="126">Standard Chartered Bank</option>
+															    <option value="81">State Bank of Bikaner & Jaipur</option>
+															    <option value="23">State Bank of Hyderabad</option>
+															    <option value="30">State Bank of India</option>
+															    <option value="68">State Bank of Mauritius Ltd.</option>
+															    <option value="32">State Bank of Mysore</option>
+															    <option value="34">State Bank of Patiala</option>
+															    <option value="24">State Bank of Travancore</option>
+															    <option value="95">Stressed Assets Stabilization Fund</option>
+															    <option value="69">Sundaram BNP Paribas</option>
+															    <option value="257">Supreme Court of India</option>
+															    <option value="268">Suryoday Small Finance Bank Limited</option>
+															    <option value="224">SVC Bank Limited</option>
+															    <option value="86">Syndicate Bank</option>
+															    <option value="173">Tamilnad Mercantile Bank Limited</option>
+															    <option value="226">Tata Capital Financial Services Limited</option>
+															    <option value="211">Tata Capital Housing Finance Ltd.</option>
+															    <option value="150">Telangana State Renewable Energy Development Corporation Ltd</option>
+															    <option value="241">Textile Co-operative Bank Ltd.</option>
+															    <option value="102">The Ahmedabad Mercantile Co-Op. Bank Ltd.</option>
+															    <option value="222">The Akola Urban Co-operative Bank Limited</option>
+															    <option value="290">The Baghat Urban Co-Operative Bank Limited</option>
+															    <option value="310">The Bathinda Central Cooperative Bank Ltd.</option>
+															    <option value="244">THE BELLARY DIST CO-OP. CENTRAL BANK LTD</option>
+															    <option value="182">The Cardamom Merchants Co-Op Bank Ltd.</option>
+															    <option value="299">The Citizen Co-Operative Bank Ltd.</option>
+															    <option value="300">The Competent Authority & Administrator</option>
+															    <option value="118">The Dhule and Nandurbar District Central Co-op. Bank Ltd.</option>
+															    <option value="291">The Eluri Co-Operative Urban Bank Ltd.</option>
+															    <option value="265">The Eluru Co-operative Urban Bank Ltd.</option>
+															    <option value="201">The Gurdaspur Central Cooperative Bank Ltd.</option>
+															    <option value="110">The Hindu Co-Operative Bank Ltd.</option>
+															    <option value="124">The Hongkong and Shanghai Banking Corporation Limited</option>
+															    <option value="202">The Janata Cooperative Bank Ltd.</option>
+															    <option value="215">The Kakatiya Co-operative Urban Bank Ltd.</option>
+															    <option value="196">THE KALYAN JANATA SAHAKARI BANK LTD.</option>
+															    <option value="136">The Kangra Central Co-Operative Bank Ltd</option>
+															    <option value="242">The Karan Urban Co-operative Bank Ltd.</option>
+															    <option value="292">The Kerala State Co-operative Bank Ltd.</option>
+															    <option value="186">The Mangalore Catholic Co-operative Bank Ltd.</option>
+															    <option value="273">The Mehsana urban Co-Op. Bank Limited</option>
+															    <option value="219">The Merchants’ Urban Co-op Bank Ltd.</option>
+															    <option value="31">The Nainital Bank Ltd</option>
+															    <option value="220">The National Co-Operative Bank Ltd.</option>
+															    <option value="88">The Parwanoo Urban Co-Operative Bank Ltd.</option>
+															    <option value="160">The Pavagada Souharda Multipurpose Co-Operative Limited</option>
+															    <option value="143">The Puducherry State Coop. Bank Ltd</option>
+															    <option value="187">The Sanghamitra Co-Operative Urban Bank Ltd.</option>
+															    <option value="206">The Sonepat Urban Co-operative Bank Ltd.</option>
+															    <option value="134">The Tamil Nadu Industrial Investment Corporation Limited</option>
+															    <option value="53">The Vaish Cooperative Adarsh Bank Ltd</option>
+															    <option value="320">The Visakhapatnam Co-operative Bank Ltd</option>
+															    <option value="205">TJSB Sahakari Bank Ltd.</option>
+															    <option value="302">TruHome Finance Limited</option>
+															    <option value="189">TRUST</option>
+															    <option value="37">UCO Bank</option>
+															    <option value="236">Ujjivan Small Finance Bank</option>
+															    <option value="25">Union Bank of India</option>
+															    <option value="49">United Bank of India</option>
+															    <option value="67">UTI Infrastructure Technology And Services Ltd.</option>
+															    <option value="233">Utkarsh Small Finance Bank</option>
+															    <option value="48">Uttar Pradesh Financial Corporation</option>
+															    <option value="218">UV Asset Reconstruction Company Limited</option>
+															    <option value="276">Veerashaiva Sahakari Bank Limited</option>
+															    <option value="112">Vijaya Bank</option>
+															    <option value="157">Vikramaditya Nagrik Sehkari Bank Maryadit</option>
+															    <option value="114">Virtual Logic Systems Private Limited</option>
+															    <option value="193">Vishwakarma Sahakara Bank Ltd.</option>
+															    <option value="74">Vistra ITCL (India) Limited</option>
+															    <option value="54">Waqt International Metals Private Limited</option>
+															    <option value="161">YES BANK</option>
+															</select>
+						 </div>
+					</div>
+					<div class="col-lg-2 ">
+						<div class="search-input">							
+							<i class="bi bi-geo-alt-fill search-icon"></i>
+							<input type="text" class="form-control" placeholder="Enter City" id="city_name">
+						 </div>
+					</div>
+					<div class="col-lg-2">
+						<div class="search-input">
+							<i class="bi bi-house-check-fill search-icon"></i>
+							<select class="form-select" id="property_sub_type">
+								<option selected disabled>Property Sub Type</option>
+																	<option value="67">Agricultural land</option>
+																	<option value="20">Agriculture</option>
+																	<option value="83">Asset</option>
+																	<option value="84">Basement</option>
+																	<option value="44">Building</option>
+																	<option value="126">Building-Shed With Plant and Machinery</option>
+																	<option value="62">Bunglow</option>
+																	<option value="47">Club House</option>
+																	<option value="118">Commercial  Residential Plot</option>
+																	<option value="174">Commercial and Agricultural Land</option>
+																	<option value="120">Commercial Building</option>
+																	<option value="115">Commercial cum Residential land and building</option>
+																	<option value="43">Commercial Goods</option>
+																	<option value="81">Commercial Hall</option>
+																	<option value="112">Commercial land</option>
+																	<option value="93">Commercial Land And Building</option>
+																	<option value="94">Commercial Vacant Land</option>
+																	<option value="18">Commerical</option>
+																	<option value="28">Commodities</option>
+																	<option value="145">Company</option>
+																	<option value="152">Company as whole- As going concern</option>
+																	<option value="147">Computer Hardware</option>
+																	<option value="169">Conditional Non Agricultural Land</option>
+																	<option value="144">Equipment</option>
+																	<option value="176">Equipment and furniture</option>
+																	<option value="132">Equipment And Plant and Machinery</option>
+																	<option value="149">Equipments</option>
+																	<option value="16">Factory</option>
+																	<option value="102">Factory Building</option>
+																	<option value="53">Factory Land</option>
+																	<option value="60">Factory Land and Building</option>
+																	<option value="78">Factory Land and Building and Plant and Machinery</option>
+																	<option value="128">Factory Land And Building With Machinery</option>
+																	<option value="98">Factory land and shed</option>
+																	<option value="41">Farm House</option>
+																	<option value="165">Financial Assets</option>
+																	<option value="29">Flat</option>
+																	<option value="173">Floor</option>
+																	<option value="171">Furniture</option>
+																	<option value="155">Garage</option>
+																	<option value="48">Godown</option>
+																	<option value="124">Godown Building</option>
+																	<option value="50">Godown land</option>
+																	<option value="181">Gold</option>
+																	<option value="177">Hall</option>
+																	<option value="95">Hotel</option>
+																	<option value="182">House</option>
+																	<option value="49">House and  Shop</option>
+																	<option value="23">Household Goods</option>
+																	<option value="69">Industrial Building</option>
+																	<option value="100">Industrial Complex</option>
+																	<option value="72">INDUSTRIAL CUM RESIDENTIAL</option>
+																	<option value="79">Industrial land</option>
+																	<option value="85">Industrial Land And Building</option>
+																	<option value="19">Industrial Plot</option>
+																	<option value="89">Industrial plot AND Building</option>
+																	<option value="30">Industrial Plot and Machinery</option>
+																	<option value="73">Industrial Property</option>
+																	<option value="97">Industrial Shed</option>
+																	<option value="113">Industrial Shed and Land</option>
+																	<option value="137">Industrial sheds And Plant ND Machinery</option>
+																	<option value="143">Industrial site and Building</option>
+																	<option value="116">Industrial waste land</option>
+																	<option value="24">IT Equipments</option>
+																	<option value="167">Jewellery</option>
+																	<option value="13">Land</option>
+																	<option value="105">Land And  Building With Plant and Machinery</option>
+																	<option value="39">Land And Building</option>
+																	<option value="119">Land and Building And Factory Shed</option>
+																	<option value="130">land and Godown</option>
+																	<option value="129">Land and Hotel building</option>
+																	<option value="183">land with building and machinery</option>
+																	<option value="134">land with Flat</option>
+																	<option value="110">Land- Sheds- Machinery</option>
+																	<option value="22">Machinery</option>
+																	<option value="172">Miscellaneous</option>
+																	<option value="150">Movable Assets</option>
+																	<option value="180">Movable stocks or Raw materials</option>
+																	<option value="99">NON AGRICULTURAL</option>
+																	<option value="153">Non Agricultural and Industrial</option>
+																	<option value="37">Office</option>
+																	<option value="168">Parking</option>
+																	<option value="88">Pent House</option>
+																	<option value="175">Petrol Pump</option>
+																	<option value="40">Plant and Machinery</option>
+																	<option value="42">Plant and Machinery</option>
+																	<option value="27">Plot</option>
+																	<option value="142">plot and bungalow</option>
+																	<option value="131">Plot AND Plant building</option>
+																	<option value="125">Plot of Land - Building-Shed alongwith Plant AndMachinery</option>
+																	<option value="106">PLOT With Machinery</option>
+																	<option value="65">Poultry Farm</option>
+																	<option value="151">Premises</option>
+																	<option value="184">Property of a Company</option>
+																	<option value="179">Raw Material</option>
+																	<option value="17">Residential</option>
+																	<option value="61">Residential Building</option>
+																	<option value="121">Residential cum Industrial</option>
+																	<option value="45">Residential Flat</option>
+																	<option value="170">Residential House</option>
+																	<option value="92">Residential Land And Building</option>
+																	<option value="36">Residential Plot</option>
+																	<option value="135">Residential vacant land</option>
+																	<option value="108">Residential Vacant Plot</option>
+																	<option value="71">Residential Vacant site</option>
+																	<option value="178">Residential with Household Furnitures</option>
+																	<option value="122">Row House</option>
+																	<option value="38">Scrap</option>
+																	<option value="76">Shares</option>
+																	<option value="54">Shed</option>
+																	<option value="59">Shed And Building</option>
+																	<option value="15">Shop</option>
+																	<option value="66">SHOP And Residential</option>
+																	<option value="114">Shop cum Flat</option>
+																	<option value="51">Showroom</option>
+																	<option value="133">Stock</option>
+																	<option value="70">Tenament</option>
+																	<option value="46">Vacant House</option>
+																	<option value="68">Vacant Land</option>
+																	<option value="64">Vacant Plot</option>
+																	<option value="57">Vacant site</option>
+																	<option value="25">VacantBarrenLand</option>
+																	<option value="21">Vehicle</option>
+																	<option value="52">Villa</option>
+																	<option value="58">Ware House and Land</option>
+															 </select>
+						 </div>
+					</div>
+					<div class="col-lg-2">
+						<div class="search-input">
+							<i class="bi bi-cash-coin search-icon"></i>
+							<select class="form-select" id="budget_search">
+							    <option selected disabled>Budget</option>
+							    <option value="0-2000000">Below 20,00,000</option>
+							    <option value="2000000-3000000">20,00,000 - 30,00,000</option>
+							    <option value="3000000-4000000">30,00,000 - 40,00,000</option>
+							    <option value="4000000-5000000">40,00,000 - 50,00,000</option>
+							    <option value="5000000-">Above 50,00,000</option>
+							</select>
+						 </div>
+					</div>
+					<div class="col-lg-3 justify-gap">
+						<button class="search-btn" id="search_button">Search</button>
+						<button class="btn btn-light w-100" style="border-radius: 20px;" id="resetsearch"">Reset</button>
+					</div>					
+		 </div>
+	</div>
+ </div>
+		
+
+
+ <section class="auctions-section py-4 p-0">
+	<div class="container-fluid p-0">
+	    <h4 class="text-center h4 title pb-4">Upcoming Auctions</h4>
+ 
+	    <!-- FILTER BAR -->
+	    <div class="filter-bar ">
+		   <div class="row">
+			<div class="col col-lg-8 col-12 py-3">
+				<div class="row align-items-center p-0 g-3">
+					<div class="col-md-3 text-white fw-bold ">Reserve Price:</div>
+					<div class="col-md-2">
+					    <input type="text" class="form-control" placeholder="From" id="reservePriceMinRange" value="0" onkeypress="return isNumberKey(event);">
+					</div>
+					<div class="col-md-2">
+					    <input type="text" class="form-control" placeholder="To" id="reservePriceMaxRange" value="" onkeypress="return isNumberKey(event);">
+					</div>
+					<div class="col-md-2">
+					    <select class="form-select" id="state">
+						   <option selected disabled>State</option>
+						   							<option value="36">Andaman and Nicobar</option>
+													<option value="1">Andhra Pradesh</option>
+													<option value="2">Arunachal Pradesh</option>
+													<option value="3">Assam</option>
+													<option value="4">Bihar</option>
+													<option value="31">Chandigarh</option>
+													<option value="5">Chhattisgarh</option>
+													<option value="34">Dadar and Nagar Haveli</option>
+													<option value="32">Daman and Diu</option>
+													<option value="29">Delhi</option>
+													<option value="6">Goa</option>
+													<option value="7">Gujarat</option>
+													<option value="8">Haryana</option>
+													<option value="9">Himachal Pradesh</option>
+													<option value="10">Jammu & Kashmir</option>
+													<option value="11">Jharkhand</option>
+													<option value="12">Karnataka</option>
+													<option value="13">Kerela</option>
+													<option value="14">Madhaya Pradesh</option>
+													<option value="15">Maharashtra</option>
+													<option value="16">Manipur</option>
+													<option value="17">Meghalaya</option>
+													<option value="18">Mizoram</option>
+													<option value="19">Nagaland</option>
+													<option value="20">Orissa</option>
+													<option value="35">Pondicherry</option>
+													<option value="21">Punjab</option>
+													<option value="22">Rajasthan</option>
+													<option value="23">Sikkim</option>
+													<option value="24">Tamil Nadu</option>
+													<option value="30">Telangana</option>
+													<option value="25">Tripura</option>
+													<option value="26">Uttar Pradesh</option>
+													<option value="27">Uttarakhand</option>
+													<option value="28">West Bengal</option>
+											    </select>
+					</div>
+					<div class="col-md-3">
+					    <select class="form-select" id="propertytype">
+						   <option selected disabled>Category</option>
+						  							<option value="67">Agricultural land</option>
+													<option value="20">Agriculture</option>
+													<option value="83">Asset</option>
+													<option value="84">Basement</option>
+													<option value="44">Building</option>
+													<option value="126">Building-Shed With Plant and Machinery</option>
+													<option value="62">Bunglow</option>
+													<option value="47">Club House</option>
+													<option value="118">Commercial  Residential Plot</option>
+													<option value="174">Commercial and Agricultural Land</option>
+													<option value="120">Commercial Building</option>
+													<option value="115">Commercial cum Residential land and building</option>
+													<option value="43">Commercial Goods</option>
+													<option value="81">Commercial Hall</option>
+													<option value="112">Commercial land</option>
+													<option value="93">Commercial Land And Building</option>
+													<option value="94">Commercial Vacant Land</option>
+													<option value="18">Commerical</option>
+													<option value="28">Commodities</option>
+													<option value="145">Company</option>
+													<option value="152">Company as whole- As going concern</option>
+													<option value="147">Computer Hardware</option>
+													<option value="169">Conditional Non Agricultural Land</option>
+													<option value="144">Equipment</option>
+													<option value="176">Equipment and furniture</option>
+													<option value="132">Equipment And Plant and Machinery</option>
+													<option value="149">Equipments</option>
+													<option value="16">Factory</option>
+													<option value="102">Factory Building</option>
+													<option value="53">Factory Land</option>
+													<option value="60">Factory Land and Building</option>
+													<option value="78">Factory Land and Building and Plant and Machinery</option>
+													<option value="128">Factory Land And Building With Machinery</option>
+													<option value="98">Factory land and shed</option>
+													<option value="41">Farm House</option>
+													<option value="165">Financial Assets</option>
+													<option value="29">Flat</option>
+													<option value="173">Floor</option>
+													<option value="171">Furniture</option>
+													<option value="155">Garage</option>
+													<option value="48">Godown</option>
+													<option value="124">Godown Building</option>
+													<option value="50">Godown land</option>
+													<option value="181">Gold</option>
+													<option value="177">Hall</option>
+													<option value="95">Hotel</option>
+													<option value="182">House</option>
+													<option value="49">House and  Shop</option>
+													<option value="23">Household Goods</option>
+													<option value="69">Industrial Building</option>
+													<option value="100">Industrial Complex</option>
+													<option value="72">INDUSTRIAL CUM RESIDENTIAL</option>
+													<option value="79">Industrial land</option>
+													<option value="85">Industrial Land And Building</option>
+													<option value="19">Industrial Plot</option>
+													<option value="89">Industrial plot AND Building</option>
+													<option value="30">Industrial Plot and Machinery</option>
+													<option value="73">Industrial Property</option>
+													<option value="97">Industrial Shed</option>
+													<option value="113">Industrial Shed and Land</option>
+													<option value="137">Industrial sheds And Plant ND Machinery</option>
+													<option value="143">Industrial site and Building</option>
+													<option value="116">Industrial waste land</option>
+													<option value="24">IT Equipments</option>
+													<option value="167">Jewellery</option>
+													<option value="13">Land</option>
+													<option value="105">Land And  Building With Plant and Machinery</option>
+													<option value="39">Land And Building</option>
+													<option value="119">Land and Building And Factory Shed</option>
+													<option value="130">land and Godown</option>
+													<option value="129">Land and Hotel building</option>
+													<option value="183">land with building and machinery</option>
+													<option value="134">land with Flat</option>
+													<option value="110">Land- Sheds- Machinery</option>
+													<option value="22">Machinery</option>
+													<option value="172">Miscellaneous</option>
+													<option value="150">Movable Assets</option>
+													<option value="180">Movable stocks or Raw materials</option>
+													<option value="99">NON AGRICULTURAL</option>
+													<option value="153">Non Agricultural and Industrial</option>
+													<option value="37">Office</option>
+													<option value="168">Parking</option>
+													<option value="88">Pent House</option>
+													<option value="175">Petrol Pump</option>
+													<option value="40">Plant and Machinery</option>
+													<option value="42">Plant and Machinery</option>
+													<option value="27">Plot</option>
+													<option value="142">plot and bungalow</option>
+													<option value="131">Plot AND Plant building</option>
+													<option value="125">Plot of Land - Building-Shed alongwith Plant AndMachinery</option>
+													<option value="106">PLOT With Machinery</option>
+													<option value="65">Poultry Farm</option>
+													<option value="151">Premises</option>
+													<option value="184">Property of a Company</option>
+													<option value="179">Raw Material</option>
+													<option value="17">Residential</option>
+													<option value="61">Residential Building</option>
+													<option value="121">Residential cum Industrial</option>
+													<option value="45">Residential Flat</option>
+													<option value="170">Residential House</option>
+													<option value="92">Residential Land And Building</option>
+													<option value="36">Residential Plot</option>
+													<option value="135">Residential vacant land</option>
+													<option value="108">Residential Vacant Plot</option>
+													<option value="71">Residential Vacant site</option>
+													<option value="178">Residential with Household Furnitures</option>
+													<option value="122">Row House</option>
+													<option value="38">Scrap</option>
+													<option value="76">Shares</option>
+													<option value="54">Shed</option>
+													<option value="59">Shed And Building</option>
+													<option value="15">Shop</option>
+													<option value="66">SHOP And Residential</option>
+													<option value="114">Shop cum Flat</option>
+													<option value="51">Showroom</option>
+													<option value="133">Stock</option>
+													<option value="70">Tenament</option>
+													<option value="46">Vacant House</option>
+													<option value="68">Vacant Land</option>
+													<option value="64">Vacant Plot</option>
+													<option value="57">Vacant site</option>
+													<option value="25">VacantBarrenLand</option>
+													<option value="21">Vehicle</option>
+													<option value="52">Villa</option>
+													<option value="58">Ware House and Land</option>
+											    </select>
+					</div>					
+				 </div>
+			</div>
+			<div class="col col-lg-4 col-12 p-0 navbar">
+				<div class="input-group search-bar w-100"  role="search">
+					<input class="form-control" type="search" placeholder="Search" aria-label="Search" id="search_input">
+					<button class="btn btn-search" type="submit" id="search_submit"><i class="bi bi-search search-icon"></i></button>
+				 </div>
+			</div>
+		   </div>
+	    </div>
+ 
+	    <!-- TABLE -->
+		<div class="table-responsive p-0 py-2">
+			<section class="table_bg">
+               <div class="container-outer">
+                  <div class="container-inner" style="margin-top: 5px;">
+					
+					  <table id="big_table" border="1" width="100%" cellpadding="2" cellspacing="1" class="myTable auction-table p-0 auction-table">
+<thead>
+<tr>
+<th></th><th>Auction ID </th><th>Bank/Organisation Name</th><th>Asset on Auction</th><th>City/District</th><th>Sealed Bid Submission last date</th><th>Reserve Price</th><th>EMD</th><th>Event Type</th><th>DRT Name</th><th></th><th></th><th></th><th></th><th></th></tr>
+</thead>
+</table>				
+                  </div>
+                  
+
+               </div>
+            </section>
+			<!-- <table class="auction-table p-0">
+			    <thead class="p-0">
+				   <tr>
+					 <th></th>
+					  <th>Auction ID</th>
+					  <th>Bank Name</th>
+					  <th>Asset on Auction</th>
+					  <th>City</th>
+					  <th>Sealed Bid Submission Date</th>
+					  <th>Reserve Price</th>
+					  <th>EMD</th>
+					  <th>Event Type</th>
+					  <th>DRT Name</th>
+				   </tr>
+			    </thead>
+			    <tbody>
+				   <tr>
+					  <td><img src="https://www.bankeauctions.com/assets/images/ua2.jpg" ></td>
+					  <td>185556</td>
+					  <td><a href="#">Kerala Gramin Bank</a></td>
+					  <td>All that part and parcel of…</td>
+					  <td>Kozhikode</td>
+					  <td>24 Jan 2025</td>
+					  <td>86,00,000</td>
+					  <td>86,00,000</td>
+					  <td>SARFAESI</td>
+					  <td>—</td>
+				   </tr>
+				   <tr>
+					  <td><img src="https://www.bankeauctions.com/assets/images/ua2.jpg" ></td>
+					  <td>185556</td>
+					  <td><a href="#">Kerala Gramin Bank</a></td>
+					  <td>All that part and parcel of…</td>
+					  <td>Kozhikode</td>
+					  <td>24 Jan 2025</td>
+					  <td>86,00,000</td>
+					  <td>86,00,000</td>
+					  <td>SARFAESI</td>
+					  <td>—</td>
+				   </tr>
+				   <tr>
+					  <td><img src="https://www.bankeauctions.com/assets/images/ua3.jpg" ></td>
+					  <td>185556</td>
+					  <td><a href="#">Kerala Gramin Bank</a></td>
+					  <td>All that part and parcel of…</td>
+					  <td>Kozhikode</td>
+					  <td>24 Jan 2025</td>
+					  <td>86,00,000</td>
+					  <td>86,00,000</td>
+					  <td>SARFAESI</td>
+					  <td>—</td>
+				   </tr>
+				   <tr>
+					 <td><img src="https://www.bankeauctions.com/assets/images/ua3.jpg" ></td>
+					 <td>185556</td>
+					 <td><a href="#">Kerala Gramin Bank</a></td>
+					 <td>All that part and parcel of…</td>
+					 <td>Kozhikode</td>
+					 <td>24 Jan 2025</td>
+					 <td>86,00,000</td>
+					 <td>86,00,000</td>
+					 <td>SARFAESI</td>
+					 <td>—</td>
+				  </tr>
+				  <tr>
+					 <td><img src="https://www.bankeauctions.com/assets/images/ua1.jpg" ></td>
+					 <td>185556</td>
+					 <td><a href="#">Kerala Gramin Bank</a></td>
+					 <td>All that part and parcel of…</td>
+					 <td>Kozhikode</td>
+					 <td>24 Jan 2025</td>
+					 <td>86,00,000</td>
+					 <td>86,00,000</td>
+					 <td>SARFAESI</td>
+					 <td>—</td>
+				  </tr>
+				  <tr>
+					<td><img src="https://www.bankeauctions.com/assets/images/ua1.jpg" ></td>
+					<td>185556</td>
+					<td><a href="#">Kerala Gramin Bank</a></td>
+					<td>All that part and parcel of…</td>
+					<td>Kozhikode</td>
+					<td>24 Jan 2025</td>
+					<td>86,00,000</td>
+					<td>₹86,00,000</td>
+					<td>SARFAESI</td>
+					<td>—</td>
+				 </tr>
+			    </tbody>
+			</table>
+
+			<nav class="d-flex justify-content-center mt-4 ">
+		   <ul class="pagination">
+			  <li class="page-item"><a class="page-link" href="#">«</a></li>
+			  <li class="page-item"><a class="page-link" href="#">‹</a></li>
+			  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+			  <li class="page-item"><a class="page-link" href="#">2</a></li>
+			  <li class="page-item"><a class="page-link" href="#">3</a></li>
+			  <li class="page-item"><a class="page-link" href="#">...</a></li>
+			  <li class="page-item"><a class="page-link" href="#">10</a></li>
+			  <li class="page-item"><a class="page-link" href="#">›</a></li>
+			  <li class="page-item"><a class="page-link" href="#">»</a></li>
+		   </ul>
+	    </nav> -->
+			</div> 
+	</div>
+</section>
+
+
+
+<section class="abt-section ">
+	<div class="container ">
+	<div class="row align-items-center ">
+	    <!-- Left Text Section -->
+	    <div class="col-md-12 col-lg-6 text-content p-1">
+		   <h4 class="h4 ">About Bank<span class="color">e</span>Auctions</h4>
+		   <p>Bankeauctions.com is the most trusted portal in India for auction of bank foreclosed properties including movable and immovable properties. Almost all the leading public sector as well as private banks have used our portal for auctioning their NPAs. For buyers, our portal provides an opportunity to own a property at a price substantially lower than market price.</p>   
+		   <h4 class="h4">Value Delivered</h4>
+		   <ul class="value-list">
+			  <li>One convenient solution from “search” to “sale” for all kinds of properties across India</li>
+			  <li>Navigate with ease: Property Search and Auctions made simple</li>
+			  <li>Maximize value: Smart auctions & fair pricing</li>
+			  <li>Transparent and seamless processes</li>
+			  <li>Bank verified titles</li>
+		   </ul>
+	    </div>
+ 
+	    <!-- Right Image Section -->
+	    <div class="col-md-12 col-lg-6 d-flex flex-wrap images-section">
+		   <img src="https://www.bankeauctions.com/assets/images/about_img.png" alt="Award">
+	    </div>
+	</div>
+ </div>
+</section>
+
+<!--benefits -->
+<div class="container-fluid benefit bg-black pt-3 pb-2">
+	<h4 class="h4 text-white text-center">User Benefits</h4>
+	<div class="container mt-2">
+	    <div class="row d-flex justify-content-center">
+		   <div class="col-lg-2 col-md-4 col-sm-4 col-6 benefit-box">
+			  <img src="https://www.bankeauctions.com/assets/images/icon1.png" class="iconimg" alt="Simplified Auction Management">
+			  <p class="benefit-text">Simplified Auction Management</p>
+		   </div>
+		   <div class="col-lg-2 col-md-4 col-sm-4 col-6 benefit-box">
+			  <img src="https://www.bankeauctions.com/assets/images/icon2.png" class="iconimg" alt="End-to-End Transparency">
+			  <p class="benefit-text">End-to-End Transparency</p>
+		   </div>
+		   <div class="col-lg-2 col-md-4 col-sm-4 col-6 benefit-box">
+			  <img src="https://www.bankeauctions.com/assets/images/icon3.png" class="iconimg" alt="User-Friendly Interface">
+			  <p class="benefit-text">User-Friendly <br> Interface</p>
+		   </div>
+		   <div class="col-lg-2 col-md-4 col-sm-4 col-6 benefit-box">
+			  <img src="https://www.bankeauctions.com/assets/images/icon4.png" class="iconimg" alt="Enhanced Efficiency">
+			  <p class="benefit-text">Enhanced <br> Efficiency</p>
+		   </div>
+		   <div class="col-lg-2 col-md-4 col-sm-4 col-6 benefit-box">
+			  <img src="https://www.bankeauctions.com/assets/images/icon5.png" class="iconimg" alt="Broad Bidder Reach">
+			  <p class="benefit-text">Broad Bidder <br> Reach</p>
+		   </div>
+		   <div class="col-lg-2 col-md-4 col-sm-4 col-6 benefit-box">
+			  <img src="https://www.bankeauctions.com/assets/images/icon6.png" class="iconimg" alt="Mobile App">
+			  <p class="benefit-text">Mobile <br> App</p>
+		   </div>
+	    </div>
+	</div>
+ </div>
+ 
+
+<!--property overview -->
+<div class="container text-center mt-3 py-4">
+	<h4 class="h4 text-center">Overview of Properties</h4>
+ 
+	<div class="row justify-content-center align-items-center mt-5">
+	    
+	    <!-- Residential -->
+	    <div class="col-lg-2 col-md-3 col-6 mb-4 d-flex flex-column align-items-center">
+		   <div class="property-item">
+			  <img src="https://www.bankeauctions.com/assets/images/icon7.png" alt="Residential" class="iconimg">
+			  <p class="text-properties">Residential</p>
+			  <h5 class="h5">28968</h5>
+		   </div>
+	    </div>
+ 
+	    <!-- Divider -->
+	    <div class="d-none d-md-block col-md-auto">
+		   <div class="vertical-divider"></div>
+	    </div>
+ 
+	    <!-- Commercial -->
+	    <div class="col-lg-2 col-md-3 col-6 mb-4 d-flex flex-column align-items-center">
+		   <div class="property-item">
+			  <img src="https://www.bankeauctions.com/assets/images/icon8.png" alt="Commercial" class="iconimg">
+			    <p class="text-properties">Commercial</p>
+			    <h5 class="h5">9988</h5>
+		   </div>
+	    </div>
+ 
+	    <!-- Divider -->
+	    <div class="d-none d-md-block col-md-auto">
+		   <div class="vertical-divider"></div>
+	    </div>
+ 
+	    <!-- Agricultural -->
+	    <div class="col-lg-2 col-md-3 col-6 mb-4 d-flex flex-column align-items-center">
+		   <div class="property-item">
+			  <img src="https://www.bankeauctions.com/assets/images/icon9.png" alt="Agricultural" class="iconimg">
+			    <p class="text-properties">Agricultural</p>
+			    <h5 class="h5">588</h5>
+		   </div>
+	    </div>
+ 
+	    <!-- Divider -->
+	    <div class="d-none d-md-block col-md-auto">
+		   <div class="vertical-divider"></div>
+	    </div>
+ 
+	    <!-- Industrial -->
+	    <div class="col-lg-2 col-md-3 col-6 mb-4 d-flex flex-column align-items-center">
+		   <div class="property-item">
+			  <img src="https://www.bankeauctions.com/assets/images/icon10.png" alt="Industrial" class="iconimg">
+			    <p class="text-properties">Industrial</p>
+			    <h5 class="h5">1263</h5>
+		   </div>
+	    </div>
+ 
+	    <!-- Divider -->
+	    <div class="d-none d-md-block col-md-auto">
+		   <div class="vertical-divider"></div>
+	    </div>
+ 
+	    <!-- Other -->
+	    <div class="col-lg-2 col-md-3 col-6 mb-4 d-flex flex-column align-items-center">
+		   <div class="property-item">
+			  <img src="https://www.bankeauctions.com/assets/images/icon11.png" alt="Other" class="iconimg">
+			    <p class="text-properties">Plot</p>
+			    <h5 class="h5">36915</h5>
+		   </div>
+	    </div>
+	    
+	</div>
+ </div>
+
+
+
+
+ 
+<!--buyer box start here -->
+<section class="accordion-section">
+	<div class="row">
+	    <!-- Left Side Image -->
+	    <div class="col-lg-6 col-12 p-0 d-none d-lg-block d-flex align-content-stretch flex-wrap">
+		  <img src="https://www.bankeauctions.com/assets/images/FAQ.png" alt="People discussing" class="faq">
+	    </div>
+ 
+	    <!-- Right Side FAQ Section -->
+	    <div class="col-md-12 col-lg-6 faq-section d-flex align-content-stretch flex-wrap">
+		   <h4 class="h4 text-white">Frequently Asked Questions</h4>
+		   <div class="accordion pt-3 pb-3" id="faqAccordion">
+			  <!-- FAQ 1 -->
+			  <div class="accordion-item">
+				 <h4 class="accordion-header">
+					<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+						<span>What is an e-Auction?</span> <span class="faq-icon">+</span>
+					 </button>
+				 </h4>
+				 <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+					<div class="accordion-body">
+					    Property eAuction refers to the process of auctioning properties online through an electronic platform.
+					</div>
+				 </div>
+			  </div>
+
+			  <hr>
+ 
+			  <!-- FAQ 2 -->
+			  <div class="accordion-item">
+				 <h4 class="accordion-header">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+						<span class="faq-text">Who is a Bidder?</span>
+						<span class="faq-icon">+</span>
+					 </button>
+				 </h4>
+				 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+					<div class="accordion-body">
+					    A bidder is a person or entity that places bids in an auction in order to purchase an item or property.
+					</div>
+				 </div>
+			  </div>
+ 
+			  <hr>
+
+			  <!-- FAQ 3 -->
+			  <div class="accordion-item">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+					<span class="faq-text">Are Auction Events Private or Public?</span>
+					<span class="faq-icon">+</span>
+				 </button>
+				 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+					<div class="accordion-body">
+					    Auction events can be either private (restricted to certain participants) or public (open to everyone).
+					</div>
+				 </div>
+			  </div>
+ 
+			  <hr>
+
+			  <!-- FAQ 4 -->
+			  <div class="accordion-item">
+				 <h4 class="accordion-header">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+						<span class="faq-text">How Can a Bidder Register on the Auction Portal?</span>
+						<span class="faq-icon">+</span>
+					 </button>
+				 </h4>
+				 <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+					<div class="accordion-body">
+					    A bidder can register by providing the necessary documents and completing the verification process.
+					</div>
+				 </div>
+			  </div>
+ 
+			  <hr>
+			  
+			  <!-- FAQ 5 -->
+			  <div class="accordion-item">
+				 <h4 class="accordion-header">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+						<span class="faq-text">Can an Individual Register as a Bidder Without Being a Registered Company or Organization?</span>
+						<span class="faq-icon">+</span>
+					</button>
+				 </h4>
+				 <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+					<div class="accordion-body">
+					    Yes, individuals can register as bidders without needing a company or organization.
+					</div>
+				 </div>
+			  </div>
+		   </div>
+ 
+		   <!-- More Button -->
+			<p><a href="https://www.bankeauctions.com/resources" class="more-btn">more...</a></p>
+		   
+	    </div>
+	</div>
+</section>
+
+
+<!--blogs -->
+<section class=" blog-section py-5 pb-0">
+	<div class="container py-3 mt-3">
+		<h4 class="h4 text-center">Blogs</h4>
+		<div class="row  g-3 mt-4">
+																<div class="col col-lg-4 col-12">
+								<div class="blog-card">
+									<img src="https://www.bankeauctions.com/public/uploads/blogs/337df3c0227c284ea56ebc1ba4e7f12e.png" alt="Blog Image 1">
+									<div class="blog-content">
+										<h5>Understanding Foreclosure Auctions and How BankeAuctions Can Help You</h3>
+										<p class="blog-text">While buying a house at a foreclosure auction can be a terrific opportunity for those willing to pay less than market value, it can also be a little daunting for those who are unfamiliar with the procedure.</p>
+										<a href="https://www.bankeauctions.com/blog/understanding-foreclosure-auctions-and-how-bankeauctions-can-help-you" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+									</div>
+								 </div>
+							</div>
+																								<div class="col col-lg-4 col-12">
+								<div class="blog-card">
+									<img src="https://www.bankeauctions.com/public/uploads/blogs/f125a2f57f072d48d15d5bc3a3bd0768.png" alt="Blog Image 1">
+									<div class="blog-content">
+										<h5>Unlocking Opportunities in the Indian Bank Auction Market: A Comprehensive Look into NPA and Mortgag...</h3>
+										<p class="blog-text">The Indian banking sector has seen an increase in property auctions as the number of Non-Performing Assets (NPAs) and mortgage defaults has increased. </p>
+										<a href="https://www.bankeauctions.com/blog/unlocking-opportunities-in-the-indian-bank-auction-market-a-comprehensive-look-into-npa-and-mortgage-property-auctions" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+									</div>
+								 </div>
+							</div>
+													    <!-- <div class="col col-lg-4 col-12">
+			<div class="blog-card">
+				<img src="https://www.bankeauctions.com/assets/images/blog2.png" alt="Blog Image 2">
+				<div class="blog-content">
+				    <h5>Challenges of Manually Managing the Vendor Procurement Process</h5>
+				    <p class="blog-text">In today's rapidly evolving business environment, procurement is a critical function that directly impacts a company's bottom line. However,...</p>
+				    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+				</div>
+			 </div>
+		    </div>
+		    <div class="col col-lg-4 col-12">
+			<div class="blog-card">
+				<img src="https://www.bankeauctions.com/assets/images/blog3.png" alt="Blog Image 3">
+				<div class="blog-content">
+				    <h5>Mastering Procurement Negotiation: Are You Truly Prepared for the Future?</h5>
+				    <p class="blog-text">In an ever-evolving global market, procurement has become more than just purchasing goods and services—it’s about strategic partnership, risk...</p>
+				    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+				</div>
+			 </div>
+		    </div> -->
+		</div>
+	 
+		<div class="text-center pt-4">
+			<a href="https://www.bankeauctions.com/blog" class="more-btn">See more...</a>
+		</div>
+	 </div>
+</section>
+    
+
+
+ <!-- Participating Banks -->
+ 	<div class="container participants-section pt-4 pb-3 mt-0">
+	<div class="row">
+      <div class="col-lg-12 parti-box">
+	    <h4 class="h4 text-center">Participating Banks</h4>
+	    <section id="banks">
+		   <div class="large-12 columns">
+			  <div class="owl-carousel1 owl-theme-banks" id="carousel1">  
+								 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/rcfl"><img src="/public/uploads/bank/70a633759afe03012262548dbc6bbd2d.jpg" class="img-fluid" alt="Reliance Commercial Finance Limited" title="Reliance Commercial Finance Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/mbhfl"><img src="/public/uploads/bank/98dde9c7f7e46d9cbaa5e0265392780e.jpg" class="img-fluid" alt="ManiBhavnam Home Finance India Pvt. Ltd." title="ManiBhavnam Home Finance India Pvt. Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/ncpl"><img src="/public/uploads/bank/7207a4e363629692131ad3315deab924.jpg" class="img-fluid" alt="NeoGrowth Credit Pvt. Ltd." title="NeoGrowth Credit Pvt. Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/icicibanks"><img src="/public/uploads/bank/87a134e27ae413059c0bb6dafad72afa.jpg" class="img-fluid" alt="ICICI Bank." title="ICICI Bank."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/smlcb"><img src="/public/uploads/bank/8a3b3df74ab0ecdaef6ec3f8b75850ab.PNG" class="img-fluid" alt="Shree Mahayogi Lakshamamma Co-Op Bank Limited" title="Shree Mahayogi Lakshamamma Co-Op Bank Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/dmifpl"><img src="/public/uploads/bank/0de72ec9fce3d2499f4adea57addfec8.jpg" class="img-fluid" alt="DMI Finance Private Limited" title="DMI Finance Private Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/gknb"><img src="/public/uploads/bank/c9590340c355b7701d024da8bbf05aae.jpg" class="img-fluid" alt="Sri Gokarnanath Co-operative Bank Limited" title="Sri Gokarnanath Co-operative Bank Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/nbl"><img src="/public/uploads/bank/981153d086b92d32648f118a05ac466a.jpg" class="img-fluid" alt="NABSAMRUDDHI Finance Limited" title="NABSAMRUDDHI Finance Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/kgb"><img src="/public/uploads/bank/b9832c0a69edd39445f4dce8a6dd12e4.png" class="img-fluid" alt="Kerala Gramin Bank" title="Kerala Gramin Bank"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/ecub"><img src="/public/uploads/bank/59f2ea92efed96a2e4b57e50552ce599.png" class="img-fluid" alt="The Eluri Co-Operative Urban Bank Ltd." title="The Eluri Co-Operative Urban Bank Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/areion fpl"><img src="/public/uploads/bank/5cbda6068771b4fefa1ed48ef3521666.jpg" class="img-fluid" alt="Areion Finserve Pvt. Ltd." title="Areion Finserve Pvt. Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/oxyzo"><img src="/public/uploads/bank/2d77994c2b205e2bf951f0573842f7ec.jpg" class="img-fluid" alt="OXYZO Financial Services Private Limited" title="OXYZO Financial Services Private Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/tcbl"><img src="/public/uploads/bank/13cfae63b2bbe621c05ce263e6de5f8b.png" class="img-fluid" alt="Textile Co-operative Bank Ltd." title="Textile Co-operative Bank Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/efl"><img src="/public/uploads/bank/2cf8229f0c0ee592ea54b727fc8ecbbe.JPG" class="img-fluid" alt="Electronica Finance Limited" title="Electronica Finance Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/mfsl"><img src="/public/uploads/bank/1a30c8c9996fdfc9a252985b30257ca3.png" class="img-fluid" alt="Mahindra & Mahindra Financial Services Limited" title="Mahindra & Mahindra Financial Services Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/ssfbl"><img src="/public/uploads/bank/a71fd1699020e512e239294f6739ac0a.JPG" class="img-fluid" alt="Suryoday Small Finance Bank Limited" title="Suryoday Small Finance Bank Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/kscb"><img src="/public/uploads/bank/64434659f0a407dc5c0562df5408d1b5.png" class="img-fluid" alt="The Kerala State Co-operative Bank Ltd." title="The Kerala State Co-operative Bank Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/mdccbl"><img src="/public/uploads/bank/ce0542283551de3aefa25ebd6538176b.png" class="img-fluid" alt="Mumbai District Central Co-op. Bank Ltd" title="Mumbai District Central Co-op. Bank Ltd"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/authum"><img src="/public/uploads/bank/f64ea6ee76bc00672f74b72d77594627.jpg" class="img-fluid" alt="Authum Investment & Infrastructure Ltd" title="Authum Investment & Infrastructure Ltd"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/rcpl"><img src="/public/uploads/bank/136e07dd4d867349dc0864e48d3d5d83.JPG" class="img-fluid" alt="Ratnaafin Capital Private Limited" title="Ratnaafin Capital Private Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/iflfl"><img src="/public/uploads/bank/efb96c469434336c4396b1978bd7aa76.png" class="img-fluid" alt="IFL Finance Limited" title="IFL Finance Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/esfb"><img src="/public/uploads/bank/df6602288001f99541bff45c56790f80.JPG" class="img-fluid" alt="Equitas Small Finance Bank" title="Equitas Small Finance Bank"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/vsb"><img src="/public/uploads/bank/f89084bf22165a01249b30d9eaeb0b7a.png" class="img-fluid" alt="Veerashaiva Sahakari Bank Limited" title="Veerashaiva Sahakari Bank Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/ehf"><img src="/public/uploads/bank/4662a1d6d637cc214889997c7d168ba8.png" class="img-fluid" alt="Easy Home Finance Limited" title="Easy Home Finance Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/rgb"><img src="/public/uploads/bank/3952bcdd16ccc3f6f845d655c2fa7caa.JPG" class="img-fluid" alt="Rajasthan Gramin Bank" title="Rajasthan Gramin Bank"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/kfl"><img src="/public/uploads/bank/0b9d824ed848c0b7659782bc45c3f17e.jpg" class="img-fluid" alt="Kalptaru Fincap Limited" title="Kalptaru Fincap Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/hcpl"><img src="/public/uploads/bank/2034fea726c550b741a1045336e12bb9.JPG" class="img-fluid" alt="Hawk Capital Private Limited" title="Hawk Capital Private Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/aahfl"><img src="/public/uploads/bank/a4188402bbc77b92b22abe9c6125da9e.png" class="img-fluid" alt="Aadhar Housing Finance Ltd." title="Aadhar Housing Finance Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/sbm"><img src="/public/uploads/bank/0d9a8509bc63be11612545c17234a8a9.jpg" class="img-fluid" alt="SBM Bank (India) Ltd." title="SBM Bank (India) Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/avhfil"><img src="/public/uploads/bank/9366b004710dd5463f48e3db8450950f.png" class="img-fluid" alt="Aptus Value Housing Finance India Ltd." title="Aptus Value Housing Finance India Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/tbdcbl"><img src="/public/uploads/bank/d0d581b8c894d1fdb8e88f234a63b69e.PNG" class="img-fluid" alt="THE BELLARY DIST CO-OP. CENTRAL BANK LTD" title="THE BELLARY DIST CO-OP. CENTRAL BANK LTD"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/sgrsbn"><img src="/public/uploads/bank/7132986f92598ca13feefb4661430339.JPG" class="img-fluid" alt="Sri Guru Raghavendra Sahakara Bank Niyamitha" title="Sri Guru Raghavendra Sahakara Bank Niyamitha"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/punjab financial corporation"><img src="/public/uploads/bank/881ae2158c9c783ad812875736ab4dfe.png" class="img-fluid" alt="Punjab Financial Corporation" title="Punjab Financial Corporation"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/vcbl"><img src="/public/uploads/bank/f1a7ff80e18e7c07c07ac74794975d82.png" class="img-fluid" alt="The Visakhapatnam Co-operative Bank Ltd" title="The Visakhapatnam Co-operative Bank Ltd"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/tkucbl"><img src="/public/uploads/bank/c919a7651576d3e6168838c329f14d94.PNG" class="img-fluid" alt="The Karan Urban Co-operative Bank Ltd." title="The Karan Urban Co-operative Bank Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/nucbl"><img src="/public/uploads/bank/720a6b3102e5e4a701dd517f27f16c4b.jpg" class="img-fluid" alt="National Urban Cooperative Bank Ltd." title="National Urban Cooperative Bank Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/sgrl"><img src="/public/uploads/bank/c8e48f3cc32729534d4b66a6dc80064f.jpg" class="img-fluid" alt="Sewa Grih Rin Limited" title="Sewa Grih Rin Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/mhfcpl"><img src="/public/uploads/bank/18af5a367239be1685721b2c9a2c632c.jpg" class="img-fluid" alt="Mamta Housing Finance Company Pvt. Ltd." title="Mamta Housing Finance Company Pvt. Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/save"><img src="/public/uploads/bank/3b2a31d7397fc8da89b8e725ac504945.png" class="img-fluid" alt="SAVE HOUSING FINANCE LIMITED" title="SAVE HOUSING FINANCE LIMITED"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/bucb"><img src="/public/uploads/bank/d73257d7a8926516010f58f021fb95f6.jpg" class="img-fluid" alt="The Baghat Urban Co-Operative Bank Limited" title="The Baghat Urban Co-Operative Bank Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/sfl"><img src="/public/uploads/bank/41e56ef7d9f1c9b57a3db0b11822d0f5.jpg" class="img-fluid" alt="SHRIRAM FINANCE LIMITED" title="SHRIRAM FINANCE LIMITED"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/ccbl"><img src="/public/uploads/bank/92088d539d8f0d031570d4b06c1d9617.JPG" class="img-fluid" alt="The Citizen Co-Operative Bank Ltd." title="The Citizen Co-Operative Bank Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/boc"><img src="/public/uploads/bank/285c429ff6b0c435e1b97d579265715a.jpg" class="img-fluid" alt="Bank of Ceylon" title="Bank of Ceylon"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/argfl"><img src="/public/uploads/bank/339370a398097c0d56853e127506cc62.png" class="img-fluid" alt="Anand Rathi Global Finance Limited" title="Anand Rathi Global Finance Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/jsbp"><img src="/public/uploads/bank/c4d9baff48592801759d76278d382fd5.png" class="img-fluid" alt="Janata Sahakari Bank Ltd., Pune" title="Janata Sahakari Bank Ltd., Pune"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/tecubl"><img src="/public/uploads/bank/f2b88d127333fae6f50dd15e5fbfa9b3.png" class="img-fluid" alt="The Eluru Co-operative Urban Bank Ltd." title="The Eluru Co-operative Urban Bank Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/mfl"><img src="/public/uploads/bank/4d01e55969ec3eb9c62e048aef5db535.png" class="img-fluid" alt="Manappuram Finance Limited" title="Manappuram Finance Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/enn"><img src="/public/uploads/bank/012628d9aea9b6525a7acae8dfb961f1.jpg" class="img-fluid" alt="ENN ENN Capital Pvt. Ltd." title="ENN ENN Capital Pvt. Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/pcubl"><img src="/public/uploads/bank/bf49f745a229771e4f3edc72d834415a.jpg" class="img-fluid" alt="Pochampally Co-Op. Urban Bank Ltd" title="Pochampally Co-Op. Urban Bank Ltd"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/bccbl"><img src="/public/uploads/bank/61e2f7cb87726317b5a52c518837c8c2.png" class="img-fluid" alt="The Bathinda Central Cooperative Bank Ltd." title="The Bathinda Central Cooperative Bank Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/gfl"><img src="/public/uploads/bank/f07b4853cd7b70f09e01ac38d64ae7d2.jpg" class="img-fluid" alt="Godrej Finance Limited" title="Godrej Finance Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/gsmcb"><img src="/public/uploads/bank/09a21101ba0dd51973555ea60e4bf2f8.png" class="img-fluid" alt="GS Mahanagar Co-operative Bank Ltd." title="GS Mahanagar Co-operative Bank Ltd."></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/thfl"><img src="/public/uploads/bank/3b16b566ce52922a43dbbdc0045f0803.png" class="img-fluid" alt="TruHome Finance Limited" title="TruHome Finance Limited"></a>
+				 </div>
+				 				 <div class="card-bank">
+					<a href="https://www.bankeauctions.com/rmgb"><img src="/public/uploads/bank/42d7da3594313e4a5941fe4e8e1f25ce.jpg" class="img-fluid" alt="Rajasthan Marudhara Gramin Bank" title="Rajasthan Marudhara Gramin Bank"></a>
+				 </div>
+				 				
+			  </div>
+		   </div>
+	    </section>
+	</div>
+	</div>
+	</div>
+<link rel="stylesheet" href="https://www.bankeauctions.com/assets/css/jquery.dataTables.css" type="text/css" media="screen"/>
+<script type="text/javascript" src="https://www.bankeauctions.com/assets/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript">
+var tmpAct = 1;
+	function isNumberKey(evt)
+		{
+			var charCode = (evt.which) ? evt.which : event.keyCode;
+			console.log(charCode);
+			if (charCode != 46 && charCode != 45 && charCode > 31
+					&& (charCode < 48 || charCode > 57))
+				return false;
+
+			return true;
+		}
+    jQuery(document).ready(function ($) {
+
+			initHomeTable($);
+            setTimeout(function(){ $("#big_table_info").text(''); }, 500);
+            
+             $("#reservePriceMaxRange,#reservePriceMinRange").keyup(function(){
+					initHomeTable($);
+					setTimeout(function(){ $("#big_table_info").text(''); }, 500);
+			});
+
+			 $("#state,#propertytype").change(function(){
+					initHomeTable($);
+					setTimeout(function(){ $("#big_table_info").text(''); }, 500);
+			});
+
+			$("#search_submit").click(function(){
+					initHomeTable($);
+					setTimeout(function(){ $("#big_table_info").text(''); }, 500);
+			});
+
+			$("#search_button").click(function(){
+					initHomeTable($);
+					setTimeout(function(){ $("#big_table_info").text(''); }, 500);
+			});
+
+			
+
+			
+
+        });
+        function checklocation(aData) {
+							
+				window.location.href = "https://www.bankeauctions.com/" + aData[12].replace(/ /g,"-").toLowerCase() + "-" + aData[13].replace(/ /g,"-").toLowerCase() + "-" +aData[4].replace(/ /g,"-").replace(/\(|\)/g, "").toLowerCase() + "-" + aData[10] + "";
+                     }
+        
+        var oTable = null;
+        function initHomeTable($)
+        {
+			if(oTable)
+			{
+				oTable.fnDestroy();
+			}
+			var reservePriceMaxRange = $("#reservePriceMaxRange").val();
+			var reservePriceMinRange = $("#reservePriceMinRange").val();
+
+			var state = $("#state").val();
+			var propertytype = $("#propertytype").val();
+			var search_input = $("#search_input").val();
+
+			var city_name = $("#city_name").val();
+			var bank_id = $("#bank_id option:selected").val();
+			var property_sub_type = $("#property_sub_type").val();
+			var budget_search = $("#budget_search option:selected").val();
+		
+			$("#big_table thead tr th").eq(10).addClass("hidetd");
+			$("#big_table thead tr th").eq(11).addClass("hidetd");
+			$("#big_table thead tr th").eq(12).addClass("hidetd");
+			$("#big_table thead tr th").eq(13).addClass("hidetd");
+			$("#big_table thead tr th").eq(14).addClass("hidetd");
+
+			$.noConflict();
+			oTable = $('#big_table').DataTable({
+            "bAutoWidth": false,
+           // "aoColumns": [{"sWidth": "5%"}, {"sWidth": "10%"}, {"sWidth": "20%"}, {"sWidth": "20%"}, {"sWidth": "15%"}, {"sWidth": "22%"}, {"sWidth": "15%"}, {"sWidth": "10%"}],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": 'https://www.bankeauctions.com/home/liveAuctionDatatable//?reservePriceMaxRange='+reservePriceMaxRange+"&reservePriceMinRange="+reservePriceMinRange+"&state="+state+"&propertytype="+propertytype+"&tmpAct="+tmpAct+"&search_input="+search_input+"&city_name="+city_name+"&bank_id="+bank_id+"&property_sub_type="+property_sub_type+"&budget_search="+budget_search,
+            "sPaginationType": "full_numbers",
+            "iDisplayStart ": 10,
+            "oLanguage": {
+                "sProcessing": "<img src='https://www.bankeauctions.com/assets/images/ajax-loader_dark.gif'>"
+            },
+            "fnInitComplete": function () {
+                $('#big_table_paginate').addClass('oneTemp');
+                $('#big_table_info').addClass('oneTemp');
+               /* if($(".tableFooter").size() == 0)
+                {
+					$('.oneTemp').wrapAll('<div class="tableFooter">');
+				}
+                $('select[name="big_table_length"]').insertAfter('#big_table_length > label');*/
+
+				$("#big_table_first").html('«');
+				$("#big_table_previous").html('‹');
+				$("#big_table_next").html('›');
+				$("#big_table_last").html('»');
+            },
+            'fnServerData': function (sSource, aoData, fnCallback){
+				if(tmpAct == 0)
+				{
+					var sSource = sSource.replace('tmpAct=1','tmpAct=0');
+				}
+				tmpAct = 0;
+                $.ajax({    'dataType': 'json',
+                            'type': 'POST',
+                            'url': sSource,
+                            'data': aoData,
+                            'success': fnCallback
+                        });
+            },
+            "fnRowCallback": function (nRow, aData, iDisplayIndex) {
+				$('td:eq(10)', nRow).addClass("hidetd");			
+				$('td:eq(11)', nRow).addClass("hidetd");
+				$('td:eq(12)', nRow).addClass("hidetd");
+				$('td:eq(13)', nRow).addClass("hidetd");
+				$('td:eq(14)', nRow).addClass("hidetd");
+                if(aData[0]!='null')
+                { 
+					if(aData[11]=='0')
+					{
+						var imgTag = '<img src="https://www.bankeauctions.com/' + aData[0] + '" class="hoverImage" style="width:35px"/>';   
+					}
+					else
+					{
+						var imgTag = '<img src="https://www.bankeauctions.com/images/dsc.png" class="hoverImage" style="width:35px"/><img src="https://www.bankeauctions.com/' + aData[0] + '" class="hoverImage" style="width:35px"/>';
+					}
+                 }
+                 else
+                 {
+					var imgTag ='';
+                 }
+                 
+                var d1 =  aData[5].split(' ');
+                var d =   d1[0].split('-');
+                var months = [ "January", "February", "March", "April", "May", "June","July", "August", "September", "October", "November", "December" ];
+                  $('td:eq(0)', nRow).html(imgTag);
+
+				var prospect_number = '';
+				if(aData[2].indexOf('IIFL') !== -1){
+					  prospect_number = '<div style="font-weight: bold; margin-bottom: 5px;">Prospect ID: '+aData[14]+'</div>';
+				}
+
+                if(aData[3].length>80){
+                  $('td:eq(3)', nRow).html(prospect_number+aData[3].substring(0, 80)+'...<br/><a style="display: block; padding-right: 10px; padding-top: 5px; padding-bottom: 5px;" id="intpop'+aData[1]+'" href="/home/intpop/'+aData[1]+'" style="text-decoration: underline; font-weight: 500;z-index: 100;" data-id="'+aData[1]+'">I am interested</a>');
+                }else{
+                  $('td:eq(3)', nRow).html(prospect_number+aData[3] + '<br/><a style="display: block; padding-right: 10px; padding-top: 5px; padding-bottom: 5px;" id="intpop'+aData[1]+'" href="/home/intpop/'+aData[1]+'" style="text-decoration: underline; font-weight: 500;z-index: 100;" data-id="'+aData[1]+'">I am interested</a>');
+                    }
+                  $('td:eq(3)', nRow).attr('title',aData[3]);
+                  //$('td:eq(5)', nRow).html(d[2]+" "+ months[parseInt(d[1]-1,10)]+" "+d[0]);
+                  //console.log(aData);
+
+		
+				   $('td:eq(6)', nRow).html(setCommaSeparated(aData[6]));
+				   $('td:eq(7)', nRow).html(setCommaSeparated(aData[7]));
+
+
+                  $(nRow).click(function (event) { 
+					  var click_id = event.target.id;
+					  
+					  var str2 = "intpop";
+						if(click_id.indexOf(str2) == -1){
+							checklocation(aData); 
+						}
+					  
+					   
+				});
+
+				setTimeout(function(){
+				  jQuery("#intpop"+aData[1]).colorbox({iframe: true, width: "420px", height: "463px", onClosed: function () {
+					//jQuery(".inline_auctiondetail").click();
+					//jQuery(".inline_auctiondetail");				
+
+					}});
+				},100);
+
+
+                return nRow;
+                }
+            });
+		}
+		
+		function setCommaSeparated(num)
+		{
+
+			 var x=num;
+			x=x.toString();
+			if(x.indexOf('.') != -1){
+				var lastThree = x.substring(x.length-6);
+				var otherNumbers = x.substring(0,x.length-6);
+			}
+			else
+			{
+				var lastThree = x.substring(x.length-3);
+				var otherNumbers = x.substring(0,x.length-3);
+			}
+			if(otherNumbers != '')
+				lastThree = ',' + lastThree;
+
+			var res = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;	
+			return res;	
+	
+		}
+
+		 $('#resetsearch').click(function() {
+			  window.location.href = "https://www.bankeauctions.com/";
+			});
+</script>
+<style>
+.hidetd,.dataTables_info,.dataTables_length,.dataTables_wrapper .dataTables_filter{display: none; }
+table.dataTable thead th {
+    background: var(--secondary-color);
+    padding: 6px;
+    font-weight: normal;
+    color: var(--white);
+    border: 5px solid #faf5f5;
+    border-spacing: 100px;
+    text-align: center;
+	line-height: 17px;
+}
+table.dataTable td,table.dataTable tr.odd td.sorting_1,table.dataTable td, table.dataTable tr.even td.sorting_1 {
+    background: var(--white);
+    padding: 6px;
+    border-spacing: 20px;
+    margin-top: 30px;
+    border: 5px solid #faf5f5;
+    text-align: center;
+	line-height: 18px;
+}
+.auction-table th:nth-child(4), .auction-table td:nth-child(4)
+{
+	text-align: left;
+}
+.paging_full_numbers
+{
+	float: none;
+    display: block;
+    width: 368px;
+    margin: auto;
+    margin-top: 30px;
+}
+.paging_full_numbers a.paginate_button {
+    color: var(--black);
+    border: none;
+    margin: 0 5px;
+    border-radius: 5px;
+	padding: .375rem .75rem;
+	font-size: 14px;
+}
+.paging_full_numbers a.paginate_active,.paging_full_numbers a.paginate_button:hover
+{
+	    background: #1d4f91;
+    color: var(--white);
+	border: 0px solid #A7A7A7;
+
+    border: none;
+    margin: 0 5px;
+    border-radius: 5px;
+	padding: .600rem .75rem;
+	font-size: 14px;
+}
+</style>
+
+
+
+<!-- Modal Login -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="carousel-section">
+        <div class="card-header text-center text-white" style="display: flex;justify-content: space-between;">
+				<h5 class="mb-0 p-0">USER LOGIN</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+        
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-2">
+            <select class="form-select" name="login_as" id="" title="Login As">
+							  <option value="owner">Bidder/All</option>
+							  <option value="banker">Banker/Viewer</option>
+			</select>
+          </div>
+          <div class="mb-2">
+			<input type="email" class="form-control" placeholder="Email address"  name="user_name" id="" title="Login ID" required="">
+		  </div>
+		  <div class="mb-2">
+			<input id="" class="form-control" placeholder="User ID" name="user_id" type="text" title="User ID" required="">
+		  </div>
+		  <div class="mb-2">
+			<input type="password" class="form-control" name="password" title="Password" id="" placeholder="Password" required="">
+		  </div>
+		  <div class="mb-2 d-flex justify-content-between  align-items-center">
+			<span id="captcha_cont"><img src="http://bankeauction.com/public/uploads/images/1750672844.356.jpg" width="120" height="39" style="border:0;" alt=" "></span> 
+			<input name="captcha" id="captcha" type="text" value="" style="width:160px;" placeholder="Enter the result" class="form-control" required=""> 						
+		  </div>
+		  <div class="mb-1" style="float:left;">
+			<button type="button" class="btn btn-primary text-center login" onclick="validateloginform();" style="width: 100%;">LOGIN</button>
+			<input type="hidden" value="LOGIN" name="submit1">
+		</div>
+		<div class="m-2" style="float: right;">
+		  <a href="http://bankeauction.com/registration/resetpassword" class="text-dark fw-bold">Reset Password?</a>
+		</div>
+		<br style="clear: both;">
+		<div id="lblError" style="color: red;text-align: center;" class="error">Please Enter  Email</div>
+        </form>
+      </div>
+     
+    </div>
+  </div>
+</div>
+<!--footer -->
+<div class="container-fluid p-0">
+	<footer class="footer-section pb-0">	
+	<div class="container">
+	    <div class="row d-flex">
+		   <!-- Company Info -->
+		   <div class="col col-md-6 col-lg-4 col-12">
+			<h4 class="footer-title">
+				<a href="index.html"><img src="https://www.bankeauctions.com/assets/images/logo.png"></a>
+			 </h4>
+			 <p class="footer-description py-3">
+				Bankeauctions.com is the most trusted portal in India for the auction of bank-foreclosed properties including movable and immovable properties.
+				Almost all the leading public sector as well as private banks have used our portal for auctioning their NPAs. For buyers, our portal provides 
+				opportunity to own a property at a price substantially lower than market price.
+			 </p>
+		
+		   </div>
+		   <div class="col col-md-6 col-5 col-lg-2 mt-4 py-1">
+			<h5 class="">Useful Links</h5>
+			<ul class="footer-links py-3">
+			    <li><a href="https://bankeauctions.com/blog">Blogs</a></li>
+			    <li><a href="https://www.bankeauctions.com/resources">FAQs</a></li>
+			    <li><a href="https://auctiononclick.com/home/premiumServices" target="_blank">Premium services</a></li>
+			    <li><a href="https://bankeauctions.com/Bidding_Process_Flow_for_Bank_E_auction.pdf" target="_blank">Bidder manuals</a></li>
+			    <li><a href="https://bankeauctions.com/jre-8u102-windows-x64.exe">Downloads</a></li>
+			</ul>
+		   </div>
+
+		   <div class="col col-md-6 col-7 col-lg-3 mt-4 py-1">
+			<h5>Resources</h5>
+			<ul class="footer-links py-3">
+			    <li><a href="https://www.bankeauctions.com/about-us">About us</a></li>
+			    <li><a href="https://bankeauctions.com/public/uploads/Bank_E-Auctions_User_Agreement_and_Privacy_Policy.pdf" target="_blank">Terms and Conditions</a></li>
+			    <li><a href="https://www.bankeauctions.com/privacy-policy">Privacy policy</a></li>	
+			</ul>
+		   </div>
+
+
+		   <div class="col col-md-6 col-lg-3 mt-4 py-1">
+			<h5 class="">Contact Us</h5>
+			<p>
+				<ul class="footer-list py-0">
+				    <li><i class="bi bi-telephone "></i> +91-124-4302020/21/22/23 <br> +91-7291981124/1125/1126</li>
+				</ul>
+			 </p>
+
+			 <p><i class="bi bi-envelope-at "></i> support@bankeauctions.com</p>
+
+			 <div class="mt-3 footermarge">
+				<a href="#"><i class="bi bi-linkedin footer-icon"></i></a>				
+				<a href="#"><i class="bi bi-facebook footer-icon"></i></a>
+				<!-- <a href="#"><i class="bi bi-instagram footer-icon"></i></a> -->
+				<!--<a href="#"><img src="https://www.bankeauctions.com/assets/images/insta.png" class="footeri"></a>
+				<a href="#"><i class="bi bi-youtube footer-icon"></i></a>-->
+			 </div>
+			 <P><a href="https://play.google.com/store/apps/details?id=com.c1.bankeauctions" class="google-play footergap">
+				<img src="https://www.bankeauctions.com/assets/images/app logo.png" alt="Get it on Google Play">
+			  </a></p>
+
+		   </div>
+
+		   </div>
+	</div>
+		
+	<hr class="mt-5 w-100">
+
+	<div class="container"> 
+		   <!-- Visitor Count & Copyright -->
+	    <div class="row mt-3 text-left ">
+	         	<div class="col col-lg-4 col-12">
+				<!--<p class="visitor-count text-md-center"><i class="bi bi-eye-fill text-start"></i> Visitor Count: 15,23,22,150</p>-->
+			</div>
+	         	<div class="col text-center col-lg-4 col-12">
+				<p >&copy; Copyright 2025 C1 India - All Rights Reserved</p>
+			</div>	
+			<div class="col text-center col-lg-4"></div>	   
+	    </div>
+	</div>
+ </footer>
+
+ <div id="tosall-chatbot"></div>
+<script src="https://www.bankeauctions.com/js/chat_bankeauctions.com.js" ></script>
+
+ 
+</div>
+
+
+
+
+
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> -->
+<script src="https://www.bankeauctions.com/assets/js/owl.carousel.min.js"></script>
+<script src="https://www.bankeauctions.com/assets/js/jquery.min.js"></script>
+<script src="https://www.bankeauctions.com/assets/js/bootstrap.bundle.min.js"></script>
+<!-- <script src="js/time.js"></script> -->
+<script src="https://www.bankeauctions.com/assets/js/owl.carousel.js"></script>
+<script src="https://www.bankeauctions.com/js/jquery.colorbox.js"></script>
+
+
+
+<script>
+	$(document).ready(function () {
+	    $("#testimonial-carousel").owlCarousel({
+		   loop: true,
+		   margin: 12,
+		   dots: true,
+		   autoplay: true,
+		   smartSpeed: 1000,
+		   center: true,
+		   autoplayTimeout: 2000,
+		   autoplayHoverPause: true,
+		   nav: false,
+		   responsive: {
+			  0: { items: 1 },
+			  600: { items: 1 },
+			  1000: { items: 3 }
+		   },
+		   onInitialized: function () {
+			  console.log("Testimonial carousel initialized.");
+		   }
+	    });
+	});
+	</script>
+
+
+<script>
+$(document).ready(function () {
+    $("#carousel1").owlCarousel({
+        loop: true,
+        margin: 5,  // Reduced margin (default was 10)
+        dots: false,
+        nav: true,
+        navText: ["&#10094;", "&#10095;"], // Unicode Left (❮) and Right (❯) arrows
+        autoplay: true,
+        autoplayTimeout: 1000,
+        autoplayHoverPause: true,
+        responsive: {
+            0: { items: 2, margin: 3 },   // Even smaller gaps on smaller screens
+            440: { items: 3, margin: 5 },
+            600: { items: 4, margin: 5 },
+            1000: { items: 8, margin: 4 }
+        },
+        onInitialized: function () {
+            console.log("Banks carousel initialized.");
+        }
+    });
+});
+	</script>
+
+<!-- accordion -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const buttons = document.querySelectorAll('.accordion-button');
+
+    function updateIcons() {
+        buttons.forEach(button => {
+            const icon = button.querySelector('.faq-icon');
+            icon.textContent = button.classList.contains('collapsed') ? '+' : '−';
+        });
+    }
+
+    buttons.forEach(button => {
+        button.addEventListener('click', function () {
+            setTimeout(updateIcons, 0); 
+        });
+    });
+
+    // Set initial state on page load
+    updateIcons();
+});
+ </script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Project</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: white; /* font-color ki jagah color */
+    }
+
+    /* Navbar */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 30px;
+        background: #333;
+        color: white;
+    }
+    .nav-left {
+        display: flex;
+        align-items: center;
+    }
+    .nav-left img {
+        height: 40px;
+        margin-right: 20px;
+    }
+    .nav-links {
+        display: flex;
+       margin-left:200px;
+    }
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+		margin-left:50px;
+		font-size:24px;
+    }
+	
+	.nav-links a:hover {
+        color: yellow;
+        text-decoration: none;
+		margin-left:50px;
+		font-size:24px;
+    }
+	
+    .nav-right button {
+        margin-left: 10px;
+        padding: 6px 12px;
+        background: #ff6600;
+        border: none;
+        color: white; /* button text blue */
+        cursor: pointer;
+		height:40px;
+		width:100PX;
+		font-size:20PX;
+    }
+
+    /* Hero Carousel */
+    .carousel {
+        position: relative;
+        width: 100%;
+        height: 600px;
+        overflow: hidden;
+    }
+    .carousel-images {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+    .carousel-images img {
+        width: 100%;
+        height:600px;
+        object-fit: cover;
+    }
+    .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.5);
+        border: none;
+        color: white;
+        padding: 10px;
+        cursor: pointer;
+        z-index: 2;
+    }
+    .carousel-btn.left {
+        left: 10px;
+    }
+    .carousel-btn.right {
+        right: 10px;
+    }
+
+    /* Two-column section */
+    .two-column {
+        display: flex;
+        padding: 40px;
+        gap: 20px;
+    }
+    .two-column .text {
+        flex: 1;
+		color:black;
+		margin-top:70px;
+		font-size:25px;
+    }
+    .two-column img {
+        flex: 1;
+        max-width: 100%;
+        border-radius: 8px;
+    }
+
+    /* Benefits section */
+    .benefits-section {
+        background-color: #007BFF;
+        color: white;
+		display:flex;
+        padding: 50px 20px;
+        text-align: center;
+    }
+ 
+    .benefit-item {
+        max-width: 200px;
+        text-align: center;
+		margin-left:90px;
+    }
+    .benefit-item i {
+        font-size: 40px;
+        margin-bottom: 15px;
+        background: white;
+        color: #007BFF;
+        padding: 15px;
+        border-radius: 50%;
+    }
+    .benefit-item h3 {
+        font-size: 18px;
+        margin-bottom: 5px;
+    }
+
+    /* Extra User Benefits */
+    .benefits {
+        background: #f5f5f5;
+        padding: 30px;
+	
+    }
+    .benefits h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 50px;
+		color:black;
+    }
+    .benefits ul {
+        list-style: none;
+        padding: 0;
+        max-width: 600px;
+        margin: auto;
+		width:900px;
+		
+    }
+    .benefits li {
+        background: white;
+		height:40px;
+        font-size: 20px;
+        color: blue;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    /* Overview cards */
+    .overview {
+        padding: 40px;
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        color: blue;
+    background-color:aliceblue;
+	}
+    .card {
+        
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        width: 250px;
+        text-align: center;
+		color:white;
+		background-color:#007BFF;
+		margin-left:100px;
+    }
+
+    /* Footer */
+    footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+
+    @media (max-width: 768px) {
+        .two-column {
+            flex-direction: column;
+        }
+        .overview {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="nav-left">
+        <img src="home 22.jpg" alt="Logo">
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="Portfolio.html">Portfolio</a>
+            <a href="Blog.html">Blog</a>
+            <a href="Contact.html">Contact</a>
+            <a href="More.html">More</a>
+        </div>
+    </div>
+    <div class="nav-right">
+        <button>Login</button>
+        <button>Sign Up</button>
+    </div>
+</nav>
+
+<!-- Hero Carousel -->
+<div class="carousel">
+    <button class="carousel-btn left">&#10094;</button>
+    <div class="carousel-images">
+        <img src="contact-1.jpg" alt="Slide 1">
+    </div>
+    <button class="carousel-btn right">&#10095;</button>
+</div>
+
+<!-- Two Column Section -->
+<div class="two-column">
+    <div class="text">
+        <h1>CONTACT SECTION</h1>
+        <p>Bankeauctions.com is the most trusted portal in India for auction of bank foreclosed properties including movable and immovable properties. Almost all the leading public sector as well as private banks have used our portal for auctioning their NPAs. For buyers, our portal provides an opportunity to own a property at a price substantially lower than market price.</p>
+        
+		<br>
+		
+		<h1>Value Delivered</h1>
+        <p>.Banks in India offer a wide range of banking services, such as savings and checking accounts, loans (personal, business, and mortgages), credit cards, investment services, and electronic banking options like online and mobile banking.</p>
+    </div>
+    <img src="contact-2.jpg" alt="Right Image">
+</div>
+
+
+
+<!-- Benefits Section with Icons -->
+<section class="benefits-section">
+    <div class="benefit-item">
+        <i class="fas fa-gavel"></i>
+        <h3>CONTACT INFORMATION</h3>
+    </div>
+    <div class="benefit-item">
+        <i class="fas fa-eye"></i>
+        <h3>THROUGH WEBSITES</h3>
+    </div>
+    <div class="benefit-item">
+        <i class="fas fa-desktop"></i>
+        <h3>SOCIAL MEDIA</h3>
+    </div>
+    <div class="benefit-item">
+        <i class="fas fa-bolt"></i>
+        <h3>OTHER PLATFORM</h3>
+    </div>
+    <div class="benefit-item">
+        <i class="fas fa-users"></i>
+        <h3>INFORMATION BASED </h3>
+    </div>
+    <div class="benefit-item">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Mobile App</h3>
+    </div>
+</section>
+
+<!-- Extra User Benefits -->
+<div class="benefits">
+    <h2>User Benefits</h2>
+    <ul>
+        <li>✅ High Quality Services</li>
+        <li>✅ Affordable Pricing</li>
+        <li>✅ 24/7 Customer Support</li>
+    </ul>
+</div>
+
+<!-- Overview Section -->
+<div class="overview">
+    <div class="card">
+        <h1 style="font-size:30px;">CONTACT</h1>
+        <p>Bankeauctions.com is the most trusted portal in India for the auction of bank-foreclosed properties including movable and immovable properties. Almost all the leading public sector as well as private banks have used our portal for auctioning their NPAs. For buyers, our portal provides opportunity to own a property at a price substantially lower than market price.</p>
+    </div>
+    <div class="card">
+        <h3 style="font-size:30px;">EMAIL ID</h3>
+        <p>Blogs<br>FAQs<br>Premium services<br>Bidder manuals<br>Downloads</p>
+    </div>
+    <div class="card">
+        <h3 style="font-size:30px;">WEBSITES</h3>
+        <p>About us<br>Terms and Conditions<br>Privacy policy</p>
+    </div>
+	
+	<div class="card">
+        <h3 style="font-size:30px;">SOCIAL MEDIA</h3>
+        <p>About us<br>Terms and Conditions<br>Privacy policy</p>
+    </div>
+	
+</div>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 Your Website. All rights reserved.
+</footer>
+
+<script>
+    const images = document.querySelector(".carousel-images");
+    const total = document.querySelectorAll(".carousel-images img").length;
+    let index = 0;
+
+    function showSlide(i) {
+        images.style.transform = `translateX(-${i * 100}%)`;
+    }
+
+    document.querySelector(".carousel-btn.right").addEventListener("click", () => {
+        index = (index + 1) % total;
+        showSlide(index);
+    });
+
+    document.querySelector(".carousel-btn.left").addEventListener("click", () => {
+        index = (index - 1 + total) % total;
+        showSlide(index);
+    });
+
+    setInterval(() => {
+        index = (index + 1) % total;
+        showSlide(index);
+    }, 3000);
+</script>
+
+</body>
+</html>
